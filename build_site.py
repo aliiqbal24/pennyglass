@@ -1,0 +1,92 @@
+"""Build the walkthrough from a verified guest export. No network or bundler."""
+
+import json
+import re
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+import pennyglass
+
+ROOT = Path(__file__).resolve().parent
+
+
+def build(target):
+    src = ROOT / "examples"
+    receipt = json.loads((src / "ledger.json").read_text())
+    files = pennyglass.case_files(ROOT / "case")
+    pennyglass.proof(receipt, files)
+    if "audit_sql" not in receipt:
+        raise ValueError("Expected itemized audit")
+    target.mkdir(exist_ok=True, parents=True)
+    shutil.copytree(ROOT / "web", target, dirs_exist_ok=True)
+    for name in [
+        "ledger.json",
+        "receipt.json",
+        "tenants.json",
+        "report.html",
+        "tenants.html",
+        "controller.txt",
+        "fault.txt",
+        "demo.mp4",
+    ]:
+        shutil.copy2(src / name, target / name)
+    vtt = re.sub(r"(\d\d:\d\d:\d\d),(\d+)", r"\1.\2", (src / "demo.srt").read_text())
+    (target / "captions.vtt").write_text("WEBVTT\n\n" + vtt)
+    (target / "data.js").write_text(
+        "const receipt="
+        + json.dumps(receipt, separators=(",", ":"))
+        + ";const queries="
+        + json.dumps(files)
+        + ";"
+    )
+    # Use an explicit file allowlist, never a recursive copy of the working tree.
+    # The same command works from the standalone ZIP and from a Git checkout.
+    sources = [
+        "README.md",
+        "requirements.txt",
+        ".gitattributes",
+        ".gitignore",
+        "pennyglass.py",
+        "build_site.py",
+        "resident.py",
+        "audit.py",
+        "glass.html",
+        "web/index.html",
+        "web/app.js",
+        "web/mark.svg",
+        "web/style.css",
+        "examples/demo.mp4",
+        "examples/demo.srt",
+        "examples/controller.txt",
+        "examples/fault.txt",
+        "examples/preview.png",
+        "examples/receipt.json",
+        "examples/ledger.json",
+        "examples/tenants.json",
+        "examples/tenants.html",
+        "examples/report.html",
+        "tests/test_engine.py",
+    ]
+    for pattern in [
+        "case/**/*.sql",
+        "tenants/**/*.sql",
+        "web/fonts/*.ttf",
+        "web/fonts/*-OFL.txt",
+    ]:
+        sources.extend(
+            str(p.relative_to(ROOT)) for p in ROOT.glob(pattern) if not p.is_symlink()
+        )
+    with zipfile.ZipFile(
+        target / "Pennyglass.zip", "w", compression=zipfile.ZIP_DEFLATED
+    ) as zf:
+        for rel in sorted(sources):
+            path = ROOT / rel
+            if not path.resolve().is_relative_to(ROOT):
+                raise ValueError("Unexpected source path")
+            zf.write(path, "Pennyglass/" + rel)
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))

@@ -1,0 +1,22 @@
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+  0.000s   RUN              a23e388da328ba77
+  5.521s   LIVE             mch_f6fba1fbeec9c4e44ad6
+  5.746s   HEAP WITNESS     d214f8ba63fd295f67a21f1ea166b588
+  5.881s   CAPTURE          pnt_4c3edfc9ddde597ccacf
+  6.069s   SOURCE COMMIT    0dbb7e16a356c11a
+  6.129s   FORK 02-balance  mch_a24f3b0c88f357906ca4
+  6.154s   FORK 03-apportion mch_af95f4fcb40ad30dac05
+  6.169s   FORK 01-truncate mch_42f2b136789dfbc8c52d
+  6.609s   PASS 03-apportion 01-batch=0   02-invoice=0   03-shape=0
+  6.643s   FAIL 01-truncate 01-batch=1   02-invoice=4096   03-shape=0
+  6.646s   FAIL 02-balance  01-batch=0   02-invoice=4719   03-shape=0
+  6.973s   SOURCE INTACT    0dbb7e16a356c11a
+  7.083s   RETIRED          0 machines / 0 points / 0 disks
+  7.384s   ACCEPTED         03-apportion
+Receipt consistent. Passing: 03-apportion
+No machines.
+No points.
+No disks.

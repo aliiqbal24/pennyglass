@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Pennyglass · Rehearsal receipt</title>
+<style>
+*{box-sizing:border-box}body{--text:#182521;--muted:#52675e; --paper:#f8f7f1; --line:#c6cdc3; --ok:#00684b; --fail:#bf421d; color:var(--text);margin:0;background:var(--paper);font-family:Arial,sans-serif;font-size:17px}
+main{max-width:1330px;margin:auto;padding:0 44px 60px}header,.spread,.tabs{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:27px 0;border-bottom:1px solid var(--text)}.brand{font-size:24px;font-weight:bold;letter-spacing:-1px}.mark{vertical-align:middle;margin-right:9px}
+small,.label,code,pre,.tabs button{font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace}
+.label,small{letter-spacing:1.3px;font-size:13px;font-weight:600;text-transform:uppercase}.label{color:var(--muted)}
+.headline{padding:36px 0 28px;align-items:end}h1,h2,p{margin:0}
+h1{font:normal clamp(40px,5vw,76px)/1.06 Georgia,'Noto Serif',serif;letter-spacing:-3px;margin-top:12px}
+h2{font-size:27px;letter-spacing:-.8px}.pass{color:var(--ok)}.fail{color:var(--fail)}
+small.pass{background:#d6efdf;padding:7px 10px}p{color:var(--muted);line-height:1.6}
+nav{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+button{background:none;border:0;cursor:pointer;font:bold 16px Arial,sans-serif;color:var(--muted);padding:16px}
+nav button:first-child{padding-left:0}nav button[aria-pressed=true]{color:var(--text);box-shadow:inset 0 -3px var(--text)}
+button:hover,button:focus-visible{background:#e9ede6}.layout{display:grid;grid-template-columns:29% 1fr;gap:38px;margin-top:31px}
+aside{display:flex;flex-direction:column;gap:10px}aside button{padding:20px;text-align:left;border:1px solid var(--line);border-radius:8px}
+aside button b{display:block;font-size:23px;margin:8px 0 18px;color:var(--text);overflow-wrap:anywhere}
+aside button[aria-pressed=true]{border-color:var(--text);background:var(--text);color:#a7c1b9}
+aside button[aria-pressed=true] b{color:white}aside button[aria-pressed=true] .pass{color:#a6e7b6}
+aside button[aria-pressed=true] .fail{color:#ff997a}article{min-width:0}.details{color:var(--muted);font-size:14px;overflow-wrap:anywhere;margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-block:1px solid var(--line);margin:14px 0 24px}
+.cell{padding:18px 6px 16px 0}.cell strong{display:block;font:normal 39px Georgia,serif;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:12px 0 24px;text-align:left}td,th{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-size:14px}pre{font-size:15px;line-height:1.5;border-radius:8px;background:#eaece5;padding:19px;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{padding:13px 0;cursor:pointer;font-weight:bold}section{padding-top:28px}article section{padding-top:0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:20px 0}.number{font-size:22px}
+@media(max-width:800px){main{padding:0 18px 35px}.layout{display:block}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:24px}aside button b{font-size:17px;margin-bottom:0}aside button{padding:13px}aside button .sub,.wide{display:none}header,.spread{flex-wrap:wrap;align-items:start;gap:8px}.label,small{font-size:11px}h1{letter-spacing:-1px}.headline{padding:28px 0}nav button{font-size:14px;padding:13px 10px}td,th{font-size:13px;word-break:break-word}table{table-layout:fixed}.grid{grid-template-columns:repeat(auto-fit,minmax(94px,1fr))}.cell strong{font-size:29px}}
+</style>
+<main>
+<header><div class="brand"><svg class="mark" width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="11" fill="#ee7948"/><circle cx="20" cy="16" r="11" fill="none" stroke="#182521" stroke-width="2"/></svg>Pennyglass</div><div class="label wide">Virtax &nbsp; / &nbsp; SQLite</div><small id="run"></small></header>
+<div class="spread headline"><div><div class="label" id="stamp"></div><h1 id="title"></h1></div><small class="pass">Source intact &nbsp; ✓</small></div>
+<nav aria-label="Receipt views"><button>Branches</button><button>Isolation</button><button>Event log</button><button>Inputs</button></nav>
+<div id="body"></div>
+<footer class="spread"><div class="label">Offline receipt &nbsp; / &nbsp; Historical run</div><div class="label">No test resources remaining</div></footer>
+</main>
+<script>
+"use strict";
+const {report:r,files:f}={"report": {"base": {"file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "ready", "sqlite": "3.54.1"}, "branches": {"01-global": {"after": {"file": "c5f17ab5d9725e5ec153bf79a25ddff6dc35e4b98324c8a32f7a051aafff8ddc", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "spent", "sqlite": "3.54.1"}, "before": {"file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "ready", "sqlite": "3.54.1"}, "checks": {"01-identity": {"examples": [{"local_id": 1, "tenant": "blue"}, {"local_id": 2, "tenant": "blue"}], "failed": 2}, "02-latest": {"examples": [], "failed": 0}, "03-duplicate": {"examples": [], "failed": 0}}, "copied_from": "dsk_9d5e93248b2e39066d1f", "disk": "dsk_b0e74d17b95ba2947cf8", "elapsed_us": 11389, "machine": "mch_9f7e4e315fd94e8392fb", "point": "pnt_e842ccc738f607dabf21", "ready_ms": 75, "verdict": "fail"}, "02-unstable": {"after": {"file": "7666e081091a135ec4af375608f3e37145032690e52dc0388d248e39b76ab17a", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "spent", "sqlite": "3.54.1"}, "before": {"file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "ready", "sqlite": "3.54.1"}, "checks": {"01-identity": {"examples": [], "failed": 0}, "02-latest": {"examples": [{"actual": "Sea", "expected": "Sky", "local_id": 3, "tenant": "blue"}], "failed": 1}, "03-duplicate": {"examples": [], "failed": 0}}, "copied_from": "dsk_9d5e93248b2e39066d1f", "disk": "dsk_6e6e1b8435216f1e799d", "elapsed_us": 11310, "machine": "mch_9cf05e59b2e7eb4c3754", "point": "pnt_e842ccc738f607dabf21", "ready_ms": 76, "verdict": "fail"}, "03-composite": {"after": {"file": "b17897c4e08215e648ebacd09dc569ca4d98f9d55e418e9a5f529fce25a67388", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "spent", "sqlite": "3.54.1"}, "before": {"file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "ready", "sqlite": "3.54.1"}, "checks": {"01-identity": {"examples": [], "failed": 0}, "02-latest": {"examples": [], "failed": 0}, "03-duplicate": {"examples": [], "failed": 0}}, "copied_from": "dsk_9d5e93248b2e39066d1f", "disk": "dsk_9776861782c7fe1ae21f", "elapsed_us": 10787, "machine": "mch_9e3d211af84209df9393", "point": "pnt_e842ccc738f607dabf21", "ready_ms": 60, "verdict": "pass"}}, "capture_ms": 158, "disk": "dsk_618b1047251f7e81acaf", "events": [{"action": "RUN", "detail": "906ccfdb71611b21", "ms": 0}, {"action": "LIVE", "detail": "mch_e30ba0c811ac3718f74b", "ms": 6290}, {"action": "HEAP WITNESS", "detail": "04ec15ce304e2b4af23428da774c5894", "ms": 6517}, {"action": "CAPTURE", "detail": "pnt_e842ccc738f607dabf21", "ms": 6676}, {"action": "SOURCE COMMIT", "detail": "abf605af7f3f8d16", "ms": 6863}, {"action": "FORK 03-composite", "detail": "mch_9e3d211af84209df9393", "ms": 6924}, {"action": "FORK 01-global", "detail": "mch_9f7e4e315fd94e8392fb", "ms": 6939}, {"action": "FORK 02-unstable", "detail": "mch_9cf05e59b2e7eb4c3754", "ms": 6940}, {"action": "FAIL 01-global", "detail": "01-identity=2   02-latest=0   03-duplicate=0", "ms": 7336}, {"action": "PASS 03-composite", "detail": "01-identity=0   02-latest=0   03-duplicate=0", "ms": 7361}, {"action": "FAIL 02-unstable", "detail": "01-identity=0   02-latest=1   03-duplicate=0", "ms": 7364}, {"action": "SOURCE INTACT", "detail": "abf605af7f3f8d16", "ms": 7740}, {"action": "RETIRED", "detail": "0 machines / 0 points / 0 disks", "ms": 7833}, {"action": "ACCEPTED", "detail": "03-composite", "ms": 8134}], "files": {"candidates/01-global": "564e30e11b53a74c808707f90ea0f9274e2ba57d85454047cee9f993ee14ea40", "candidates/02-unstable": "40ea0827940d34fd016b8f92607f274ae600dd991019dd2acc00e8818183f2e6", "candidates/03-composite": "6763c574618909de4d8642f60d800e513dec5921434739651569cb3ec3395421", "checks/01-identity": "6dd7117799dbdf72f785b97f18544d9f18f7e382911aa901cc7b003e041fdedd", "checks/02-latest": "d4975c96e8d6cb7894ebf6d84e371e977dc1de4245c290c4acad580745143189", "checks/03-duplicate": "a74687084e4b76753848ca1efb330d35c39392f2a197fd8eb24092cd7c9e76d2", "freeze.sql": "72ee812255945ccb5cb0a02e4b18b7104e7f9a2522f70fd03e66cb96ee3c8544", "seed.sql": "a06ef7b834b71a34407cfbe462599187f6deaa95961e1ac8394d17614b76658b"}, "image": "docker.io/library/python:3.13-alpine", "point": "pnt_e842ccc738f607dabf21", "point_disk": "dsk_9d5e93248b2e39066d1f", "remaining": {"disk": [], "machine": [], "point": []}, "resident_sha256": "fa16e8126f4e914fb2cce443e827f2d5388c82b03efbefa500a9fe2c28e6ff75", "run": "906ccfdb71611b21", "source": "mch_e30ba0c811ac3718f74b", "source_after": {"file": "abf605af7f3f8d1635ad5c6fa036852b63607f1982dbcdb7c3e4348800d59b5c", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "source", "sqlite": "3.54.1"}, "source_final": {"file": "abf605af7f3f8d1635ad5c6fa036852b63607f1982dbcdb7c3e4348800d59b5c", "heap": "04ec15ce304e2b4af23428da774c5894", "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa", "role": "source", "sqlite": "3.54.1"}, "utc": "2026-12-26T12:08:19.540154+00:00"}, "files": {"seed.sql": "CREATE TABLE events(tenant TEXT, local_id INTEGER, value TEXT, changed INTEGER) STRICT;\nINSERT INTO events VALUES\n ('blue',1,'Luna',100),('amber',1,'Copper',120),\n ('blue',2,'Rain',130),('amber',2,'Dawn',125),\n ('blue',1,'Moon',115),('amber',2,'Gold',140),\n ('blue',3,'Sea',135),('blue',3,'Sky',135);\n", "freeze.sql": "PRAGMA temp_store=MEMORY;\n-- Independent oracle. Highest change stamp wins, then most recently appended.\nCREATE TEMP TABLE expected AS\nSELECT tenant, local_id, value FROM events e\nWHERE NOT EXISTS (\n  SELECT 1 FROM events newer WHERE newer.tenant=e.tenant AND newer.local_id=e.local_id\n  AND (newer.changed, newer.rowid) > (e.changed,e.rowid)\n);\n", "checks/01-identity": "SELECT tenant,local_id FROM expected EXCEPT SELECT tenant,local_id FROM current;\n", "checks/02-latest": "SELECT e.tenant,e.local_id,e.value AS expected,c.value AS actual\nFROM expected e JOIN current c USING(tenant,local_id)\nWHERE c.value IS NOT e.value;\n", "checks/03-duplicate": "SELECT tenant,local_id,count(*) AS copies FROM current GROUP BY tenant,local_id HAVING copies!=1;\n", "candidates/01-global": "CREATE TABLE current AS\nSELECT tenant,local_id,value FROM (\n SELECT *, row_number() OVER (PARTITION BY local_id ORDER BY changed DESC, rowid DESC) AS pos\n FROM events\n) WHERE pos=1;\n", "candidates/02-unstable": "CREATE TABLE current AS\nSELECT tenant,local_id,value FROM (\n SELECT *, row_number() OVER (PARTITION BY tenant,local_id ORDER BY changed DESC, rowid ASC) AS pos\n FROM events\n) WHERE pos=1;\n", "candidates/03-composite": "CREATE TABLE current AS\nSELECT tenant,local_id,value FROM (\n SELECT *, row_number() OVER (PARTITION BY tenant,local_id ORDER BY changed DESC, rowid DESC) AS pos\n FROM events\n) WHERE pos=1;\n"}};
+const branches=Object.keys(r.branches).sort(), $=s=>document.querySelector(s), root=$("#body");
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pretty=n=>esc(n.replace(/^\d+-/,'').replaceAll('-',' '));
+const fmt=x=>typeof x==="number"?x.toLocaleString("en-US"):esc(x);
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const accepted=branches.filter(n=>r.branches[n].verdict==='pass');
+$("#run").textContent='Run  /  '+r.run; $("#stamp").textContent=r.utc.slice(0,19).replace('T',' ')+' UTC  ·  '+r.capture_ms+' ms capture';
+$("#title").textContent=accepted.length+' of '+branches.length+' passed.';
+const names=Object.keys(f).sort();
+let selection=branches.find(n=>r.branches[n].verdict==='fail'&&Object.values(r.branches[n].checks)[0]?.failed===0)||branches[0];
+const views=[
+()=>{
+root.innerHTML='<div class="layout"><aside aria-label="Candidates"></aside><article></article></div>';
+for (const name of branches){
+ const b=r.branches[name],btn=document.createElement('button');
+ btn.innerHTML='<small class="'+b.verdict+'">'+(b.verdict==='pass'?'✓ Pass':'× Fail')+'</small><b>'+esc(name)+'</b><small class="sub">'+fmt(b.ready_ms)+' ms to running</small>';
+ btn.onclick=()=>{selection=name;show();btn.focus()};$('aside').append(btn)
+}
+function show(){
+ const b=r.branches[selection];
+ document.querySelectorAll('aside button').forEach((btn,i)=>btn.setAttribute('aria-pressed',selection===branches[i]));
+ $('article').innerHTML='<div class="spread"><h2>Violations by check</h2><code>'+fmt(b.elapsed_us/1000)+' ms SQL</code></div><div class="details"><code>'+esc(b.machine)+' &nbsp; / &nbsp; '+esc(b.disk)+'</code></div>'+
+ '<div class="grid">'+Object.entries(b.checks).map(([n,c])=>'<div class="cell"><div class="label">'+pretty(n)+'</div><strong class="'+(c.failed?'fail':'pass')+'">'+fmt(c.failed)+'</strong></div>').join('')+'</div>'+
+ Object.entries(b.checks).filter(([n,c])=>c.failed>0).map(([n,c])=>'<div class="label">First failures &nbsp; / &nbsp; '+pretty(n)+'</div>'+table(Object.keys(c.examples[0]),c.examples.map(o=>Object.values(o)))).join('')+
+ '<div class="label">Migration &nbsp; / &nbsp; '+esc(selection)+'.sql</div><pre>'+esc(f['candidates/'+selection].trim())+'</pre>';
+}
+show();
+},
+()=>{root.innerHTML='<section><h2>One point, separate writes</h2><p>All branches resumed from '+esc(r.point)+'. Hashes show the first twelve characters.</p>'+
+ table(['Machine','Heap witness','Frozen reference','Boot DB before','Boot DB after'],[[r.source,r.base,r.source_final],...branches.map(n=>[r.branches[n].machine,r.branches[n].before,r.branches[n].after])].map(([m,a,z])=>[m,a.heap.slice(0,12),a.memory.slice(0,12),a.file.slice(0,12),z.file.slice(0,12)]))+
+ '<h2>Source transaction</h2><p>The source wrote after capture. Its digest held while the branches changed independently.</p><pre>After commit   '+esc(r.source_after.file)+'\nAfter trials   '+esc(r.source_final.file)+'</pre></section>'},
+()=>{root.innerHTML='<section><h2>Controller events</h2>'+table(['Elapsed','Action','Detail'],r.events.map(e=>[(e.ms/1000).toFixed(3)+' s',e.action,e.detail]))+'</section>'},
+()=>{root.innerHTML='<section><h2>SQL and fingerprints</h2>'+names.map(n=>'<details><summary>'+esc(n)+'</summary><pre>'+esc(f[n])+'\nSHA-256  '+esc(r.files[n])+'</pre></details>').join('')+'</section>'}
+];
+const nav=document.querySelectorAll('nav button');
+function go(idx){nav.forEach((x,i)=>x.setAttribute('aria-pressed',i===idx));views[idx]()}
+nav.forEach((x,i)=>x.onclick=()=>go(i));go(0)
+</script>
+</html>

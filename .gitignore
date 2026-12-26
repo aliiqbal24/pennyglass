@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pending
+*.py[cod]
+*.egg-info/
+*.log
+/run*.json
+/run*.html
+.virtax-state/
+.env
+.ruff_cache/

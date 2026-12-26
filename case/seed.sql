@@ -1,0 +1,4 @@
+-- 6,144 invoices. Some are full or partial refunds.
+CREATE TABLE invoices(id INTEGER PRIMARY KEY, cents INTEGER NOT NULL) STRICT;
+WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n < 6144)
+INSERT INTO invoices SELECT n,(CASE WHEN n%23=0 THEN -1 ELSE 1 END)*(1000+(n*7919)%90001) FROM seq;
