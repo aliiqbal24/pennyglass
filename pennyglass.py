@@ -143,13 +143,15 @@ def verify_events(report, accepted, complete):
         )
 
 
-def proof(report, files, *, complete=True):
+def proof(report, files, *, complete=True, guest=None):
     """Offline consistency checks. These do not authenticate statements from the host."""
     labels(report["run"])
     require(report["files"] == digests(files), "SQL files changed")
     require(
         report["resident_sha256"]
-        == resident.digest((HERE / "resident.py").read_bytes()),
+        == resident.digest(
+            guest.encode() if guest is not None else (HERE / "resident.py").read_bytes()
+        ),
         "Guest code changed",
     )
     base = report["base"]
@@ -231,12 +233,13 @@ def digests(files):
     return {k: resident.digest(v.encode()) for k, v in files.items()}
 
 
-def run_case(files, path, jobs, *, invoices=False):
+def run_case(files, path, jobs, *, invoices=False, guest=None):
+    boot = guest if guest is not None else (HERE / "resident.py").read_text()
     run = secrets.token_hex(8)
     report = {
         "run": run,
         "image": IMAGE,
-        "resident_sha256": resident.digest((HERE / "resident.py").read_bytes()),
+        "resident_sha256": resident.digest(boot.encode()),
         "files": digests(files),
         "branches": {},
         "events": [],
@@ -272,7 +275,6 @@ def run_case(files, path, jobs, *, invoices=False):
         try:
             image = c.image.oci(IMAGE, **tag("source"))
             report["disk"] = str(image.disk)
-            boot = (HERE / "resident.py").read_text()
             source = c.machine.create(
                 image,
                 command=["python3", "-u", "-c", boot],
@@ -355,7 +357,7 @@ def run_case(files, path, jobs, *, invoices=False):
         finally:
             report["remaining"] = retire(c, run)
             log("RETIRED", "0 machines / 0 points / 0 disks")
-    accepted = proof(report, files, complete=False)
+    accepted = proof(report, files, complete=False, guest=guest)
     log("ACCEPTED", ", ".join(accepted) or "none")
     return accepted
 

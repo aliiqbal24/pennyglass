@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennyglass · The account that came back</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f7f0;--ink:#172c26;--muted:#56695e;--green:#00644c;--mint:#aaedbf;--orange:#ff915b;--red:#b33c18;--blue:#9ac8ff;--rule:#c1cbbe}
+body{margin:0 auto;width:min(1200px,92%);background:var(--paper);color:var(--ink);font:17px/1.4 Arial,sans-serif}
+button{cursor:pointer;color:inherit;background:none;border:none;padding:0;font:inherit;text-align:inherit}
+button:hover{text-decoration:underline}button:focus-visible,summary:focus-visible{outline:3px solid #dc6a13;outline-offset:4px}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:22px 0;border-bottom:1px solid var(--rule)}
+.brand{white-space:nowrap;font:bold 25px Arial;letter-spacing:-1px}.brand:before{content:"";display:inline-block;width:19px;height:19px;vertical-align:-2px;border-radius:50%;border:2px solid var(--ink);box-shadow:-7px 0 0 var(--orange);margin:0 9px 0 7px}
+small,.label{font:13px/1.5 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}
+header small,footer{color:var(--muted)}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:center;margin:34px 0 27px}
+h1,h2,p{margin:0}
+h1,h2,strong{font:normal clamp(42px,5.2vw,71px)/1 Georgia,"Liberation Serif",serif;letter-spacing:-.047em}
+h1 em{display:block;color:var(--green)}
+h2{font-size:clamp(32px,3.2vw,44px);letter-spacing:-.03em}
+p{color:var(--muted);line-height:1.52}
+#policies{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+#policies button{font-weight:bold;padding:15px;border:1px solid var(--rule);border-radius:8px;display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;align-items:center}
+#policies button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#policies small{font-size:12px;color:var(--green)}
+#policies button[aria-pressed=true] small{color:var(--mint)}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:3px}
+article,aside{padding:clamp(18px,2.25vw,33px);min-width:0}
+article{background:var(--ink);color:var(--paper);border-radius:10px 0 0 10px}
+article p{color:#c9dbd0;font-size:16px;margin:12px 0 15px}
+article small{color:var(--mint)}article h2{margin:12px 0 3px}
+#grid{margin:20px 0 12px}
+#grid >div{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:7px 0 18px}
+#grid button{border-radius:4px;text-align:center;color:var(--ink);height:36px;font:13px monospace;min-width:0}
+#grid button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#grid button:hover{transform:translateY(-2px)}
+.ok{background:var(--mint)}.bad{background:var(--orange)}.hidden{background:var(--blue)}
+.keys{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+.keys span{display:flex;gap:6px;align-items:center}
+i{width:10px;height:10px;display:inline-block;border-radius:3px}
+article details{border-top:1px solid #51675a;margin-top:23px;padding-top:16px}
+summary{cursor:pointer;font-weight:bold}pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+aside{background:#edeee6;border-radius:0 10px 10px 0}
+aside small{color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:19px 0}
+#steps button{border:1px solid var(--rule);padding:9px 0;font:16px monospace;text-align:center;border-radius:6px}
+#steps button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#what{font-size:17px;min-height:48px}
+th{font-size:14px;color:var(--muted);font-weight:normal}
+td,th{padding:10px 0;text-align:right}
+td:first-child,th:first-child{text-align:left;font-family:Arial,sans-serif}
+td{font:16px monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+tbody,tfoot{border-top:1px solid var(--rule)}
+.loss{color:var(--red)}.gain{color:var(--green)}
+#result{font-weight:bold;margin-top:9px;font-size:18px}
+.actions{display:flex;gap:12px;align-items:center}
+.actions button{color:var(--green);font-size:15px;font-weight:bold}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:45px 0 32px}
+.explain h2{font-size:31px;margin:0 0 13px}
+.explain p{font-size:16px}
+footer{border-top:1px solid var(--rule);border-bottom:0;margin-bottom:16px;font:14px/1.5 monospace;flex-wrap:wrap}
+footer button{font-family:Arial,sans-serif;color:var(--green);font-weight:bold}
+@media(max-width:940px){section,.intro,.explain{grid-template-columns:1fr}.intro{gap:15px;margin:25px 0}.intro p{font-size:16px}article{border-radius:10px 10px 0 0}aside{border-radius:0 0 10px 10px}.explain{gap:22px}.brand{font-size:21px}header small{font-size:11px;text-align:right}#policies button{font-size:15px}}
+@media(max-width:580px){#grid{display:grid;grid-template-columns:1fr 1fr;column-gap:13px}#grid span{grid-row:1;font-size:15px}#grid>div{grid-template-columns:repeat(5,1fr)}article small{font-size:11px;letter-spacing:0}.brand{font-size:19px}header small{font-size:10px}.line{flex-wrap:wrap;gap:8px}header{padding:15px 0}#policies button{font-size:14px;padding:12px 8px}#policies small{font-size:10px}#policies{gap:3px}#grid button{font-size:12px;height:30px}#grid>div{gap:4px}article,aside{padding:18px 13px}.keys{font-size:12px;gap:7px}td{font-size:14px}th{font-size:12px}.label{font-size:11px}footer{font-size:12px}#what{font-size:15px}#steps{gap:3px}#steps button{font-size:13px}h1{font-size:clamp(33px,9vw,46px)}}
+#evidence{margin-top:36px;border-top:1px solid var(--rule);padding-top:30px}
+#evidence p{margin:12px 0 20px;max-width:870px}
+#runs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#runs a{display:block;color:var(--green);font-weight:bold;margin-top:12px}
+#runs>div{background:#edeee6;border:1px solid var(--rule);border-radius:10px;padding:17px}
+#runs span{display:block;margin:6px 0 0;color:var(--muted);font-size:15px}
+#runs strong{display:block;color:var(--green);font-size:44px;margin:12px 0}
+#runs b{display:block;height:5px;border-radius:2px;background:var(--green);margin:13px 0 18px}
+#evidence details{margin-top:16px;color:var(--green)}
+#detail{background:var(--ink);border-radius:8px;padding:18px;color:var(--paper)}
+@media(max-width:840px){#runs{grid-template-columns:1fr}#evidence .line{display:block}#detail{font-size:12px}}
+</style>
+<header><div class="brand">Pennyglass</div><small id="mode"></small></header>
+<main>
+<div class="intro">
+<h1>The account<br>that came <em style="display:inline">back.</em></h1>
+<p>Four wallets hold $100. A transfer and an account closure arrive while the old balances are being copied. In the first replay, both tables still total $100. <b>Every balance is wrong.</b> Switch copy policies to see which one survives all 30 schedules.</p>
+</div>
+<div id="policies" role="group" aria-label="Copy policy"></div>
+<section>
+<article>
+<small id="headline">90 SQLite executions &nbsp; / &nbsp; 3 copy policies</small>
+<h2>Choose an event order.</h2>
+<p>One writer has staged a $1.37 transfer from A to B. Let it commit or roll back. Each square then orders four copies, another transfer and a closure.</p>
+<div id="grid"></div>
+<div class="keys"><span><i class="ok"></i>Correct</span><span><i class="hidden"></i>Wrong, totals match</span><span><i class="bad"></i>Wrong total</span></div>
+<details><summary>Inspect the copy statement</summary><pre id="sql"></pre><p id="rule"></p></details>
+</article>
+<aside>
+<div class="line"><small id="case"></small><div class="actions"><button id="restart">Restart</button><button id="play">Replay →</button></div></div>
+<div id="steps" role="group" aria-label="Step through this event order"></div>
+<p id="what" aria-live="polite"></p>
+<table><thead><tr><th>Wallet</th><th>Current</th><th>Copy</th><th>Difference</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<div id="result" role="status"></div>
+</aside>
+</section>
+<div id="evidence" hidden>
+<div class="line"><h2 id="repeat"></h2><small>Measured on Virtax 0.1.21</small></div>
+<p id="times"></p>
+<div id="runs"></div>
+<details>
+<summary>Inspect the selected fork</summary><pre id="detail"></pre>
+</details>
+</div>
+<div class="explain">
+<div><h2>What stays open?</h2><p>A reader holds a cursor on the old balances. A second connection has staged a transfer. The writer sees $8.63 in A while a third connection still sees $10. Close the reader and a blocked write-ahead log checkpoint succeeds.</p></div>
+<div><h2>Why 15 orders?</h2><p>Copy A through D in order. Fit the 59¢ transfer before the closure in any two of six slots. That makes 15 orders for a commit and 15 for a rollback. We compare all seven states against an independent Python model.</p></div>
+<div><h2>Where did this run?</h2><p id="source"></p></div>
+</div>
+</main>
+<footer><span>python rolling.py local --require retired</span><button id="reset">Reset the experiment ↻</button></footer>
+<script>
+"use strict";
+const data=/* MATRIX */;
+const $=q=>document.querySelector(q), el=(tag,text)=>{let e=document.createElement(tag);e.textContent=text;return e};
+const names={overwrite:"Overwrite",ignore:"Skip existing",retired:"Honor closures"};
+const info={overwrite:"Every old row replaces the current one, even if a transfer already updated it.",ignore:"Skip an existing balance. A closed wallet has no balance row, so its old row can still return.",retired:"Skip existing balances and record deleted IDs. The copy checks the deletion record before inserting. This fixture never reuses IDs."};
+const orders=[...new Set(Object.values(data.cases).map(x=>x[2]))].sort().reverse();
+const wallet=n=>"ABCD"[n-1],amount=n=>"$"+(n/100).toFixed(2),delta=n=>n===0?"—":(n<0?"−":"+")+amount(Math.abs(n));
+let method="overwrite",end="commit",order="TMBBBB",step=6,timer;
+const id=(e,o)=>[method,e,o.toLowerCase()].join("-");
+$("#mode").textContent=data.local?"Local SQLite / Race replay":"Virtax / Recorded fork matrix";
+$("#source").textContent=data.local?"These are local SQLite runs with a fresh fixture for each schedule. The backup kept committed rows but lost the pending transaction. The optional Virtax command would restore each schedule from one running guest.":"These traces come from a recorded Virtax run. Each schedule ran on its own fork from a single captured point. The receipt verifier checks internal consistency, not host authenticity.";
+const seconds=x=>(x/1000).toFixed(3)+" s";
+if(data.records.length){
+ const repeat=data.records.length>1;
+ $("#evidence").hidden=false;
+ $("#mode").textContent="Virtax  /  "+(90*data.records.length)+" recorded forks";
+ $("#headline").textContent="90 forks per point  /  3 copy policies";
+ $("#repeat").textContent=repeat?"Three runs. Identical outcomes.":"One point. Ninety forks.";
+ $("#times").textContent=(repeat?"Three runs on one worker. Each restored 90 guests from a new point. All 1,890 recorded states agreed with a separate local SQLite run and a Python model. ":"")+ "Bars show the time from the source commit to the last branch verdict. Fork latency covers the disk copy request through machine readiness. Total time includes startup and cleanup.";
+ $("#source").textContent=(repeat?"One Ubuntu worker under nested KVM hosted all three runs. ":"")+"Each schedule resumed the open transactions on a separate Virtax fork. The source kept its later write. The final inventory was empty. The verifier checks consistency without authenticating the host.";
+ const cap=Math.max(...data.records.map(x=>x.window));
+ data.records.forEach((x,i)=>{
+   const d=el("div","");
+   d.append(el("small","Trial 0"+(i+1)+" · "+x.peak+(x.peak===1?" at a time":" in parallel")),el("strong",seconds(x.window)));
+   const bar=el("b","");bar.style.width=(x.window/cap*100)+"%";
+   d.append(bar,el("span","Capture   "+x.capture+" ms"),el("span","Fork   "+x.p50+" ms p50   /   "+x.p95+" ms p95"),el("span","Total   "+seconds(x.elapsed)));
+   if(repeat){const a=el("a","Inspect receipt ↗");a.href="matrix-"+(i+1)+".json";d.append(a)}
+   $("#runs").append(d);
+ });
+}
+function detail(){
+ if(!data.records.length)return;
+ const key=id(end,order);
+ $("#detail").textContent="Selected schedule   "+key+"\n\n"+data.records.map((x,i)=>{
+ const r=x.rows[key];
+ return ["Trial "+(i+1)+"   "+x.run,"Point      "+x.point,"Machine    "+r.machine,"Boot disk  "+r.disk,"Marker     "+x.marker,"Ready in   "+r.ready+" ms","Running at "+seconds(r.fork)+"  /  verdict at "+seconds(r.end)].join("\n");
+ }).join("\n\n");
+}
+function button(text,select,action,parent){
+ const b=el("button",text);b.setAttribute("aria-pressed",String(select));
+ b.onclick=()=>{stop();action();draw();};parent.append(b);return b;
+}
+function stop(){clearInterval(timer);timer=null;$("#play").textContent="Replay →"}
+function draw(){
+ detail();
+ let focus=document.activeElement?.dataset?.key;
+ $("#policies").replaceChildren();
+ for(const [key,name] of Object.entries(names)){
+  const b=button(name,method===key,()=>method=key,$("#policies"));
+  b.dataset.key=key;b.append(el("small",data.summary[key].pass_count+"/30 pass"));
+ }
+ $("#grid").replaceChildren();
+ for(const release of ["commit","rollback"]){
+  $("#grid").append(el("span",release==="commit"?"Commit":"Roll it back"));
+  const row=el("div","");$("#grid").append(row);
+  orders.forEach((o,n)=>{
+    const checks=data.branches[id(release,o)].checks;
+    const klass=checks["02-wallet"].failed===0?"ok":checks["01-total"].failed===0?"hidden":"bad";
+    let b=button(n+1,end===release&&order===o,()=>{end=release;order=o;step=6},row);
+    b.className=klass;b.title=release+" · "+(n+1)+" · "+o+" · "+{ok:"Correct",hidden:"Balanced but wrong",bad:"Incorrect total"}[klass];b.setAttribute("aria-label",b.title);b.dataset.key=release+n;
+  });
+ }
+ const c=data.branches[id(end,order)].trace.steps, s=c[step];
+ $("#case").textContent=(end==="commit"?"Commit":"Roll back")+" / Order "+(orders.indexOf(order)+1)+" of 15";
+ $("#steps").replaceChildren();
+ const descriptions={commit:"Commit $1.37 from wallet A to B.",rollback:"Cancel the staged transfer from A to B.",T:"Transfer 59¢ from C to D. The mirror also updates both balances.",M:"Move all of B into D, close B and record B’s ID as retired."};
+ c.forEach((x,i)=>{
+  const a=x.action;
+  const what=descriptions[a]||"Try to copy wallet "+wallet(+a[1])+" from the old cursor.";
+  const b=button(i===0?"Start":a[0]==="B"?wallet(+a[1]):a==="T"?"59¢":"Close",step===i,()=>step=i,$("#steps"));b.title=what;b.setAttribute("aria-label",what);b.dataset.key="step"+i;
+  if(i===step){
+   let message=what;
+   if(a[0]==="B"){
+    const key=+a[1],was=Object.fromEntries(c[i-1].shadow)[key],now=Object.fromEntries(x.shadow)[key];
+    message="Read "+amount(key*1000)+" for "+wallet(key)+". "+(now===undefined?"The deletion record blocks the insert.":was===now?"Keep the mirrored balance.":x.retired.includes(key)?"The stale row brings back a closed wallet.":was===undefined?"Insert the old balance.":"Overwrite a newer value of "+amount(was)+".");
+   }
+   $("#what").textContent=message;
+  }
+ });
+ let current=Object.fromEntries(s.wallet),copy=Object.fromEntries(s.shadow),bad=0,tc=0,ts=0;
+ $("tbody").replaceChildren();$("tfoot").replaceChildren();
+ function row(label,left,right,root){
+  let tr=el("tr",""),gap=(right??0)-(left??0);
+  for(let v of [label,left===undefined?"Closed":amount(left),right===undefined?"—":amount(right),delta(gap)])tr.append(el("td",v));
+  if(gap)tr.lastChild.className="loss";
+  root.append(tr);
+ }
+ for(let k=1;k<=4;k++){
+  row(wallet(k),current[k],copy[k],$("tbody"));
+  if(current[k]!==copy[k])bad++;tc+=current[k]||0;ts+=copy[k]||0;
+ }
+ row("Total",tc,ts,$("tfoot"));
+ $("#result").className=bad?"loss":"gain";
+ $("#result").textContent=step!==6?"Step "+(step+1)+" of 7 · Copy in progress":bad?(tc===ts?"Balanced":"Out of balance")+" · "+bad+(bad===1?" wrong wallet":" wrong wallets"):"All balances and closures match.";
+ $("#sql").textContent=data.copy[method];$("#rule").textContent=info[method];
+ if(focus)document.querySelector('[data-key="'+focus+'"]')?.focus({preventScroll:true});
+}
+$("#restart").onclick=()=>{stop();step=0;draw()};
+$("#reset").onclick=()=>{stop();method="overwrite";end="commit";order="TMBBBB";step=6;draw()};
+$("#play").onclick=()=>{
+ if(timer){stop();return}
+ step=0;draw();$("#play").textContent="Pause";
+ timer=setInterval(()=>{step++;draw();if(step===6)stop()},1400)
+};
+draw();
+</script>
+</html>

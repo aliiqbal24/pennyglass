@@ -12,6 +12,8 @@ Pennyglass turns that mistake into a reproducible build failure. It captures a l
 
 ![Pennyglass mapping 6,144 actual guest records with invoice one selected](examples/preview.png)
 
+**New evidence from 270 Virtax forks** · [Replay the backfill race](https://aliiqbal24.github.io/pennyglass/rolling.html) · [Verify all 1,890 states](#third-case--an-account-comes-back-from-the-dead)
+
 ## Try the recorded case
 
 Use Python 3.11 or newer on Linux with SQLite serialization enabled. From the repository root, run the following in a fresh virtual environment.
@@ -82,6 +84,66 @@ A separate [event-log migration](tenants/) flattens a history of writes into one
 python pennyglass.py verify --case tenants --receipt examples/tenants.json --require 03-composite
 python pennyglass.py run --case tenants --receipt run-tenants.json --html run-tenants.html
 ```
+
+## Third case · An account comes back from the dead
+
+[Open the interactive replay locally](examples/rolling.html) · [Inspect the first 630 recorded states](examples/matrix-1.json) · [Read the guest](rolling_guest.py) · [Read the independent model](rolling.py)
+
+Four wallets hold $100. A live backfill copies old balances while the source processes transfers and closes wallet B. In the first replay, **both tables total $100 and every wallet is wrong**. B comes back with $20. Wallet D, which received B’s balance, is short $21.96. A and C account for the other $1.96.
+
+| Copy policy | Schedules passed | Wrong despite matching totals |
+| --- | ---: | ---: |
+| Overwrite every row | 2 / 30 | 6 |
+| Skip rows that already exist | 24 / 30 | 0 |
+| Skip existing rows and honor closures | 30 / 30 | 0 |
+
+After making the film, we ran this experiment three times on the same single Virtax 0.1.21 worker. Each trial captured **one point with both transactions open** and restored it on 90 distinct machines. All 270 fork traces matched the independent Python model and a [separately seeded local SQLite control](examples/rolling.json). Every source retained its own later commit. After each trial both the controller and a separate CLI inventory found zero machines, points and disks.
+
+| Raw receipt | Parallel jobs | Capture | Fork p50 | Fork p95 | 90-branch window | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Trial 1](examples/matrix-1.json) | 3 | 481 ms | 70 ms | 109 ms | 24.774 s | 32.936 s |
+| [Trial 2](examples/matrix-2.json) | 1 | 201 ms | 45 ms | 62 ms | 56.914 s | 64.189 s |
+| [Trial 3](examples/matrix-3.json) | 3 | 167 ms | 67 ms | 101 ms | 24.771 s | 32.018 s |
+
+The three-job runs finished the matrix sooner, while individual forks became ready sooner in the serial run. These are three observations on one machine, with no adjustment for cache state. Fork timings run from the disk copy request through machine readiness. Percentiles use nearest rank. The branch window runs from the source commit to the last verdict, including per-branch teardown. Total time includes image preparation, checks and final cleanup.
+
+Install the dependencies above and run the following offline. The first command checks all three live receipts and the local control. The second requires the policy that honors closures in the first trial.
+
+```sh
+python rolling.py benchmark
+python rolling.py verify --receipt examples/matrix-1.json --require retired
+```
+
+### Reproduce the race without a cluster
+
+Python 3.11+ with SQLite 3.37+ and serialization support is sufficient for these commands. No third-party package is needed.
+
+```sh
+python rolling.py local --receipt races.json --html races.html
+python rolling.py verify --receipt races.json --require retired
+python rolling.py verify --receipt races.json --require ignore
+```
+
+The final command deliberately exits 2. A policy must pass **every** schedule. The separately recorded local control can also be verified with `python rolling.py verify --receipt examples/rolling.json`. The replay opens from disk, works offline and uses recorded rows for every step. Try the first commit order, switch to **Skip existing**, then choose **Honor closures**. Click the steps to see the first stale write.
+
+### Why the live process matters
+
+One connection holds a partially consumed read cursor on the old balances. A second has an open write transaction transferring $1.37 from A to B. A third sees $10 in A while the writer sees $8.63. The SQLite backup control captures the committed rows. On reopening that backup, there is no transaction to commit, no session-local reference and no reader blocking a checkpoint. On the running fixture a truncating checkpoint reports busy until the old read transaction releases, in all 270 measured forks.
+
+Resolve the pending transfer by committing or rolling back. Next, interleave the four ordered copy steps with two ordered writer transactions. The first transfers 59¢ from C to D. The second merges B into D and closes B. There are 15 ways to choose the two writer slots out of six. SQLite triggers mirror changes into the destination. An insert-if-absent policy still recreates a deleted row, so the third policy consults a record of closed IDs in the same SQL statement.
+
+A separate Python state machine reconstructs every wallet, shadow row and closure after every step. It checks the resumed cursor, checkpoint outcomes, mismatch counts and example values. This is exhaustive for this bounded order model. Each step is atomic, IDs are never reused and the write sequence is fixed. It says nothing about arbitrary database schemas or all possible concurrent programs.
+
+### Optional Virtax run
+
+On a dedicated cluster configured as above, use a fresh output path.
+
+```sh
+python rolling.py run --receipt run-races.json --jobs 3 --html run-races.html
+python rolling.py verify --receipt run-races.json --require retired
+```
+
+This requests **one point and 90 separate fork machines**, up to three at once alongside the source. Use `--jobs 1` to bound memory further. The original controller boots the additional guest code with its existing Unix socket transport. It captures the point with both transactions still open. The source rolls back the transfer, releases its cursor and writes a source-only marker. Each fork must match the captured session before resolving its own pending transaction. The controller records branch lineage, verifies the source and uses the same label-scoped cleanup. The extra event model checks the resulting traces separately. The local mode exercises the SQLite logic and cannot establish that a hypervisor restored these handles correctly.
 
 ## Bring a case
 

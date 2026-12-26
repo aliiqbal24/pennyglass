@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 import pennyglass
+import rolling
 
 ROOT = Path(__file__).resolve().parent
 
@@ -19,6 +20,9 @@ def build(target):
     pennyglass.proof(receipt, files)
     if "audit_sql" not in receipt:
         raise ValueError("Expected itemized audit")
+    schedule, trials = rolling.benchmark(src)
+    if rolling.render_html(schedule, trials) != (src / "rolling.html").read_text():
+        raise ValueError("Stale schedule replay")
     target.mkdir(exist_ok=True, parents=True)
     shutil.copytree(ROOT / "web", target, dirs_exist_ok=True)
     for name in [
@@ -30,6 +34,11 @@ def build(target):
         "controller.txt",
         "fault.txt",
         "demo.mp4",
+        "rolling.json",
+        "matrix-1.json",
+        "matrix-2.json",
+        "matrix-3.json",
+        "rolling.html",
     ]:
         shutil.copy2(src / name, target / name)
     vtt = re.sub(r"(\d\d:\d\d:\d\d),(\d+)", r"\1.\2", (src / "demo.srt").read_text())
@@ -68,6 +77,15 @@ def build(target):
         "examples/tenants.html",
         "examples/report.html",
         "tests/test_engine.py",
+        "tests/test_rolling.py",
+        "rolling.py",
+        "rolling_guest.py",
+        "rolling.html",
+        "examples/rolling.json",
+        "examples/matrix-1.json",
+        "examples/matrix-2.json",
+        "examples/matrix-3.json",
+        "examples/rolling.html",
     ]
     for pattern in [
         "case/**/*.sql",
