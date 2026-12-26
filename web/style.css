@@ -643,3 +643,7 @@ pre {
     scroll-behavior: auto;
   }
 }
+.experiments {display:flex; flex-wrap:wrap;align-items:center;gap:12px 30px;padding:18px 0;border-bottom:1px solid #bbc8bd;font-size:17px}
+.experiments a{color:#005f47;font-weight:bold}
+.experiments span{margin-right:auto}
+@media(max-width:770px){.experiments{font-size:15px;gap:10px 20px}.experiments span{display:none}}

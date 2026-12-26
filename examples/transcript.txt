@@ -1,0 +1,63 @@
+One refund. $21.96.
+So why did we pay it three times?
+The first refund went through.
+But the reply never reached the app.
+Two workers tried again.
+Each picked a fresh ID.
+Pennyglass lets us go back to that instant,
+change one decision, and see exactly what breaks.
+This is a test payment, inside a real microVM.
+The app talks to a separate process over a local TCP connection.
+We stop after the service reads just seven bytes.
+Then we ask Virtax to capture the running machine.
+From that point we fork five machines.
+Each stops a little further into the same refund.
+Here, the write is still open.
+Here, it’s committed.
+The app sees the same thing either way.
+No reply.
+In the last machine, the app has read 11 bytes.
+The other 29 are waiting in the socket.
+These three database backups are identical.
+Only the running copies tell us where the reply is.
+Now we capture each fork, and fork it again.
+Six choices at every stop.
+Thirty experiments.
+Let the original reply arrive.
+One refund.
+Kill the service before it commits and give up.
+No refund.
+Try again with a new ID and it works.
+Move the crash just past the commit,
+and now we’ve paid twice.
+Send two retries.
+We hold the first write open and prove the second one hits the lock.
+Once it clears, we get three postings.
+Change just the key.
+Both workers reuse the original, and the database honors it once.
+Even the replies match, byte for byte.
+We tested a penny and the largest amount the message can carry.
+Same pattern.
+We logged a stalled startup and reran it from a clean worker.
+Try the replay, or pick an amount and run the test yourself.
+The verifier checks the fork tree, the receipts, and what was left behind.
+There are no machines, points, or disks left from this run.
+The same idea works on a live migration.
+We captured an open read cursor
+and an uncommitted transfer in the same snapshot.
+From that one point, we tested three policies.
+Fifteen operation orders,
+each with a commit or a rollback.
+Watch wallet B.
+We move its money to D, then close it.
+The old copy brings it back with $20.
+Both totals still match.
+Every wallet is wrong.
+Skip existing rows and remember which wallets closed.
+Now all 30 cases pass.
+We repeated the experiment twice.
+Across 270 forks,
+every step matched an independent model.
+That’s Pennyglass.
+Choose the moment. Change one thing.
+Keep the evidence.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<title>Pennyglass · One refund, thirty futures</title>
+<meta name="description" content="Explore thirty recorded microVM branches of one interrupted refund. See how two retries can record three payouts, then trace the same request through SQLite and TCP.">
+<link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the experiment</a>
+<header>
+ <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,@@ICON@@" width="36" height="36" alt="">Pennyglass</a>
+ <nav aria-label="Project navigation">
+ <a class="navSide" href="rolling.html">Rolling deploys <span aria-hidden="true">↗</span></a>
+ <a class="navSide" href="#evidence">Run evidence <span aria-hidden="true">↓</span></a>
+ <a class="film" href="demo.mp4"><svg width="11" height="13" aria-hidden="true" viewBox="0 0 11 13"><path fill="currentColor" d="M1 0 11 6.5 1 13Z"/></svg>Watch film</a>
+ </nav>
+</header>
+<main>
+ <section class="mast">
+  <div>
+   <div class="eyebrow"><i class="stamp" aria-hidden="true"></i> Virtax &nbsp;/&nbsp; Recorded microVMs</div>
+   <h1>One refund. <em>Thirty futures.</em></h1>
+   <p>Freeze a live TCP request. Fork at five moments. Try six recoveries at each.</p>
+  </div>
+  <div class="runs">
+   <span class="eyebrow" id="runLabel">Recorded amount</span>
+   <div class="amount" role="group" aria-labelledby="runLabel">
+    <button data-run="1">$0.01</button><button data-run="0" aria-pressed="true">$21.96</button><button data-run="2">$999,999.99</button>
+   </div>
+  </div>
+ </section>
+ <section id="explore" aria-label="Explore refund branches">
+  <noscript>JavaScript is needed to browse the recorded microVM snapshots.</noscript>
+  <div id="visual">
+   <svg id="wires" aria-hidden="true"><g id="paths"></g><g id="chosen"></g></svg>
+   <div class="column seed">
+    <h2 class="eyebrow"><span>01</span> Frozen request</h2>
+    <div id="origin">
+     <svg id="packet" aria-hidden="true" viewBox="0 0 168 99"></svg>
+     <div class="measure"><b>7</b><span> / 32 bytes</span></div>
+     <p>Read by the service</p>
+     <code id="fragment"></code>
+    </div>
+   </div>
+   <div class="column interrupts">
+    <h2 class="eyebrow" id="timing"><span>02</span> Interruption</h2>
+    <div id="cuts" role="group" aria-labelledby="timing"></div>
+   </div>
+   <div class="column strategies">
+    <h2 class="eyebrow" id="response"><span>03</span> Recovery</h2>
+    <div id="modes" role="group" aria-labelledby="response"></div>
+   </div>
+   <div id="paper">
+    <div class="ticket">
+     <div class="ticketTop"><h2 class="eyebrow">Final ledger</h2><span class="eyebrow" id="rowcount"></span></div>
+     <strong id="total"></strong>
+     <div id="balance"></div>
+     <div class="ledger">
+      <div class="keyHead"><span>Key prefix</span><span>Refund</span></div>
+      <div id="rows"></div>
+     </div>
+     <div class="edge">
+      <div id="barcode" aria-hidden="true"></div>
+      <a id="detailLink" href="#evidence">Inspect branch <span aria-hidden="true">↓</span></a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="explain">
+   <div id="meaning" role="status" aria-atomic="true"></div>
+   <button id="compare"><span id="compareLabel"></span> <span aria-hidden="true">→</span></button>
+  </div>
+ </section>
+ <div class="footnote">
+  <span><b>Recorded locally</b> · Synthetic payments · No live execution in this page</span>
+  <a href="#evidence">Check the evidence ↓</a>
+ </div>
+ <section id="evidence">
+  <div class="sectionbar">
+   <div><div class="eyebrow">Branch record &nbsp; / &nbsp; <span id="entry"></span></div>
+   <h2 id="headline">Inside the branch</h2></div>
+   <a class="return" href="#explore">Change branch ↑</a>
+  </div>
+  <div class="trace">
+   <article>
+    <h3>At interruption</h3>
+    <p id="moment"></p>
+    <dl id="before"></dl>
+   </article>
+   <article>
+    <h3>After recovery</h3>
+    <p id="attempt"></p>
+    <dl id="after"></dl>
+   </article>
+  </div>
+  <details id="raw">
+   <summary>View the exact branch JSON</summary>
+   <pre tabindex="0" aria-label="Branch JSON" id="json"></pre>
+  </details>
+ </section>
+ <section id="proof">
+  <div class="eyebrow">SQLite backup control</div>
+  <h2>Two backups. <em>Five different states.</em></h2>
+  <p class="intro">At each interruption, a separate connection copied the committed database into memory. The logical backups have just two identities. Neither records the uncommitted write, the client's progress or the bytes waiting in TCP.</p>
+  <div id="backups"></div>
+  <p class="note">SHA-256 of the serialized SQLite backup at each cut. These are database copies, not disk images. Select a moment above to see its group.</p>
+ </section>
+ <section id="runs">
+  <div class="eyebrow">Download the records</div>
+  <h2>Three runs. <em>Ninety branches.</em></h2>
+  <div class="context">
+   <p>Real Virtax microVMs ran with nested KVM on a local workstation. Each guest used loopback TCP and SQLite. The refunds are simulated. No funds moved. This page reads the recorded data offline.</p>
+   <p>Each run created 36 machines, six capture points and 42 disks. The original and five intermediate parents completed normally. The recorded final cleanup checks found no remaining resources for those runs.</p>
+  </div>
+  <div id="files"></div>
+  <p class="note">One separate attempt at the upper amount stalled at worker startup, before a transaction began. It was canceled and cleaned up. The successful rerun is included here. The three downloads contain the complete successful runs.</p>
+ </section>
+  <div class="further">
+   <a href="https://github.com/aliiqbal24/pennyglass/blob/main/REPLAY.md">Reproduce it ↗</a>
+   <a href="refunds-log.txt">Controller log</a>
+   <a class="webAsset" href="Pennyglass.zip">Download project</a>
+   <a href="transcript.txt">Film transcript</a>
+  </div>
+  <dialog id="cinema" aria-label="Pennyglass demonstration">
+   <div><strong>Inside Pennyglass</strong><a href="demo.srt">English subtitles</a><button type="button">Close ×</button></div>
+   <video controls playsinline preload="none" src="demo.mp4"><track src="captions.vtt" kind="captions" srclang="en" label="English"></video>
+  </dialog>
+</main>
+<footer><a href="index.html">← Invoices</a><a href="rolling.html">Rolling deploys ↗</a><a href="#top">Top ↑</a></footer>
+<script type="text/plain" id="fontNotices">@@NOTICES@@</script>
+<script type="application/octet-stream" id="run0">@@refunds.json@@</script>
+<script type="application/octet-stream" id="run1">@@refunds-cent.json@@</script>
+<script type="application/octet-stream" id="run2">@@refunds-limit.json@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

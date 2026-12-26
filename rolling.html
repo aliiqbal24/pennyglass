@@ -75,16 +75,236 @@ footer button{font-family:Arial,sans-serif;color:var(--green);font-weight:bold}
 #evidence details{margin-top:16px;color:var(--green)}
 #detail{background:var(--ink);border-radius:8px;padding:18px;color:var(--paper)}
 @media(max-width:840px){#runs{grid-template-columns:1fr}#evidence .line{display:block}#detail{font-size:12px}}
+/* Keep every verdict within reach while the reviewer changes schedules. */
+:root{--target:44px;--sticky:78px}
+html{scroll-padding-top:var(--sticky);scroll-padding-bottom:18px}
+body{font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+header{padding:15px 0;gap:16px}
+.brand{text-decoration:none;color:var(--ink);letter-spacing:-1.2px}
+header small{margin-left:auto;text-align:right}
+header a.repo,.jump{display:flex;align-items:center;min-height:var(--target);font-weight:700;font-size:14px;text-decoration:none}
+header a:hover,.jump:hover{text-decoration:underline}
+.intro{margin:26px 0 22px;gap:5%;grid-template-columns:1fr 1fr}
+h1{font-size:clamp(45px,4.5vw,62px)}
+.intro p{max-width:560px;line-height:1.45}
+.intro b{color:var(--ink)}
+#signal{position:sticky;top:0;z-index:3;background:var(--paper);margin:0;display:flex;gap:18px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 0;line-height:1.25}
+#signal .jump{min-height:var(--target)}
+#status{display:flex;align-items:center;flex-wrap:wrap;gap:3px 19px;min-width:0}
+#status small{color:var(--muted);font-size:12px}
+#result{margin:0;font-size:19px;color:var(--ink);letter-spacing:-.025em}
+#result::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--muted);vertical-align:1px}
+#result.loss{color:#a63215}#result.loss::before{background:#c44019}
+#result.gain{color:var(--green)}#result.gain::before{background:var(--green)}
+#signal nav{display:flex;align-items:center;gap:17px;white-space:nowrap}
+#signal .jump{font-size:14px}
+#policies{margin:12px 0 9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#policies button{min-height:50px;padding:12px 15px;line-height:1.2}
+#policies small{white-space:nowrap}
+section{grid-template-columns:1fr 1.04fr;grid-template-areas:"schedules balances";gap:4px}
+article{grid-area:schedules}aside{grid-area:balances}
+article,aside{padding:clamp(18px,1.9vw,28px)}
+article small{font-size:12px}
+article h2{font-size:clamp(30px,3.3vw,42px)}
+article p{margin:12px 0 17px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin:16px 0 12px}
+#grid>span{grid-row:1;font-weight:700;font-size:15px}
+#grid>div{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:9px 0 5px}
+#grid button{font:600 14px/1.1 monospace;height:var(--target);position:relative;isolation:isolate}
+#grid button:hover{text-decoration:none;filter:brightness(1.08)}
+#grid button[aria-pressed=true]{outline:2px solid white;outline-offset:1px;box-shadow:inset 0 0 0 2px var(--ink)}
+#grid button:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:inset 0 0 0 3px var(--ink)}
+/* A second channel encodes class without relying on color vision. */
+#grid button::after,.keys i::after{content:"";position:absolute;right:4px;top:4px;height:5px;width:5px;background:var(--ink);opacity:.86}
+#grid .ok::after,.keys .ok::after{border-radius:50%}
+#grid .hidden::after,.keys .hidden::after{height:2px;box-shadow:0 3px var(--ink)}
+#grid .bad::after,.keys .bad::after{clip-path:polygon(50% 0,0 100%,100% 100%);height:6px;width:7px}
+.keys{font-size:14px;gap:10px 16px}
+.keys i{position:relative;height:17px;width:17px}
+.keys i::after{right:6px;top:6px}
+.keys .bad::after{right:5px}
+article details{padding-top:8px;margin-top:19px}
+summary{padding:11px 0;min-height:var(--target)}
+aside .line{min-height:44px;flex-wrap:wrap;gap:8px}
+aside .line small{font-size:12px;font-weight:700}
+.actions{gap:15px}
+.actions button{min-height:44px}
+#play{padding:8px 14px;border-radius:6px;background:var(--green);color:white;min-width:93px;text-align:center}
+#steps{gap:5px;margin:9px 0 13px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#steps button{font:600 15px Arial,sans-serif;min-height:var(--target);line-height:1}
+#steps button:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--ink)}
+#what{font-size:16px;line-height:1.4;color:var(--ink);min-height:46px}
+table{font-variant-numeric:tabular-nums}
+td,th{padding:10px 0}
+tbody tr.returned td{font-weight:bold;color:#9e3115;background:#ffd4b8}
+tbody tr.returned td:first-child{padding-left:7px;border-radius:4px 0 0 4px}
+tbody tr.returned td:last-child{padding-right:7px;border-radius:0 4px 4px 0}
+tfoot td{font-weight:700}
+.note{border-top:1px solid var(--rule);padding-top:6px;margin-top:4px}
+#diagnosis{font-size:15px;line-height:1.4;margin:6px 0 0}
+#reveal{min-height:44px;font-size:15px;color:var(--green);font-weight:700}
+#reveal:disabled{opacity:.6}
+#runs a,footer button{display:inline-flex;align-items:center;min-height:var(--target)}
+footer{margin-top:22px}
+footer code{overflow-wrap:anywhere}
+footer{overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d95a17;outline-offset:2px}
+article button:focus-visible,article summary:focus-visible{outline-color:white}
+#explain a{color:var(--green)}
+@media(max-width:1100px) and (min-width:941px){
+  #grid{gap:10px}#grid>div{gap:4px}#grid button{font-size:13px}
+  #policies button{padding:11px 9px;font-size:15px}
+  #steps button{font-size:14px}
+}
+@media(max-width:940px){
+  :root{--sticky:101px}
+  .intro{grid-template-columns:minmax(0,1fr);margin:20px 0;gap:12px}
+  .intro p{max-width:690px}
+  h1{font-size:clamp(33px,6vw,50px)} h1 br{display:none}
+  h1 em{white-space:nowrap}
+  section{grid-template-columns:minmax(0,1fr);grid-template-areas:"balances" "schedules";gap:5px}
+  article{border-radius:0 0 9px 9px}aside{border-radius:9px 9px 0 0}
+  #status{display:block}#status small{display:block;margin-bottom:3px}
+  #policies button{padding:12px;font-size:15px}
+  #policies small{font-size:11px}
+  #what{min-height:44px}
+  #evidence .line{display:block}
+  #runs{grid-template-columns:minmax(0,1fr)}
+  #runs #detail{font-size:12px}
+}
+@media(max-width:600px){
+  :root{--sticky:122px}
+  header{padding:10px 0;gap:6px}
+  header small{font-size:10px;letter-spacing:0}
+  header a.repo{font-size:12px}
+  .brand{font-size:20px}
+  .intro{margin:17px 0 16px;gap:11px}
+  h1{font-size:clamp(34px,9vw,45px);max-width:15ch}
+  h1 br{display:block}
+  .intro p{font-size:15px}
+  #signal{display:block;padding:8px 0 0}
+  #status small{font-size:11px;letter-spacing:.025em}
+  #result{font-size:clamp(16px,4.35vw,19px)}
+  #signal nav{justify-content:space-between;gap:10px}
+  #signal .jump{font-size:14px}
+  #policies{gap:4px;margin:8px 0}
+  #policies button{font-size:14px;display:flex;align-content:space-between;justify-content:flex-start;gap:7px;padding:10px 8px}
+  #policies small{display:block;width:100%;font-size:11px;letter-spacing:0}
+  article,aside{padding:14px}
+  aside .line small{font-size:11px;letter-spacing:.015em}
+  #steps button{font-size:13px}
+  #steps{gap:4px}
+  #what{font-size:15px}
+  th{font-size:13px}td{font-size:15px}
+  td,th{padding:9px 0}
+  article p{font-size:15px}
+  #grid{display:block}
+  #grid>div{margin:8px 0 17px}
+  #grid button{font-size:15px}
+  .keys{font-size:13px}
+  #evidence{margin-top:22px;padding-top:24px}
+  #evidence pre{font-size:12px;padding:12px}
+  #runs strong{font-size:38px}
+  #detail{font-size:12px}
+  footer span{font-size:12px}
+}
+@media(max-width:385px){
+  header{flex-wrap:wrap;gap:0}
+  header small{flex-basis:100%;order:3;text-align:left}
+  #policies button{font-size:13px;padding:10px 5px}
+  #policies small{font-size:10px}
+  aside .line{gap:2px}
+  aside .line small{font-size:10px}
+  .actions{gap:9px}
+  .actions button{font-size:13px}
+  #play{padding:7px 8px;min-width:70px}
+  #steps{gap:3px}#steps button{font-size:12px}
+  #what{min-height:63px}
+  td{font-size:13px}th{font-size:12px}td,th{padding:9px 0}
+  #grid>div{gap:5px}
+  .keys{gap:8px}
+}
+@media(max-height:440px){
+  :root{--sticky:77px}
+  #signal{display:flex;padding:5px 0;gap:9px}
+  #status small{display:none}#result{font-size:15px}
+  #signal nav{gap:11px}
+  #signal .jump{font-size:13px}
+}
+@media(max-height:440px) and (max-width:520px){#signal{display:block}#signal nav .jump{min-height:30px}}
+@media(prefers-reduced-motion:reduce){#grid button:hover{transform:none}}
+@media(forced-colors:active){button{border:1px solid ButtonText}button[aria-pressed=true]{outline:3px double Highlight}}
+header a.repo{white-space:nowrap}
+#signal{box-shadow:0 -2px 0 var(--paper)}
+#signal a{padding-inline:2px}
+#signal a:focus-visible{outline-offset:0}
+#signal a:hover{color:var(--ink)}
+#reveal{display:inline-flex;align-items:center}
+#diagnosis{color:#425a4e}
+#evidence{scroll-margin-top:3px}
+@media (min-width:941px) and (max-height:820px){
+  header{padding:8px 0}
+  .intro{margin:15px 0 17px}
+  h1{font-size:clamp(43px,3.9vw,54px)}
+  #signal{padding:5px 0}
+  #policies{margin:8px 0}
+  article,aside{padding:17px 22px}
+  article h2{font-size:35px;margin-top:7px}
+  article p{margin:8px 0 12px}
+  #grid{margin-top:11px}
+  #steps{margin:5px 0 11px}
+  #what{min-height:40px}
+  td,th{padding:7px 0}
+  .note{padding-top:4px}
+  #diagnosis{margin-top:4px}
+}
+@media(max-width:600px){
+  header{padding:5px 0}
+  header small{max-width:126px;line-height:1.25}
+  #case{letter-spacing:0;font-size:11px}
+  .actions{gap:10px}
+  .actions button{font-size:14px}
+  #play{min-width:72px;padding-inline:9px}
+  aside .line{gap:2px}
+  aside{padding:9px 12px 14px}
+  #steps{margin:5px 0 10px}
+  #what{min-height:43px}
+  #signal .jump{font-size:13px}
+  td,th{padding:8px 0}
+}
+@media(max-width:385px){
+  header{padding:6px 0 10px}
+  header small{max-width:none}
+  #case{font-size:10px}
+  .actions button{font-size:13px}
+}
+@media(max-width:355px){
+  #steps{grid-template-columns:repeat(4,1fr);gap:5px}
+  #steps button:nth-child(7){grid-column:span 2}
+  #what{min-height:63px}
+}
 </style>
-<header><div class="brand">Pennyglass</div><small id="mode"></small></header>
+<header><a class="brand" href="https://aliiqbal24.github.io/pennyglass/">Pennyglass</a><small id="mode"></small><a class="repo" href="https://github.com/aliiqbal24/pennyglass">Source ↗</a></header>
 <main>
 <div class="intro">
-<h1>The account<br>that came <em style="display:inline">back.</em></h1>
-<p>Four wallets hold $100. A transfer and an account closure arrive while the old balances are being copied. In the first replay, both tables still total $100. <b>Every balance is wrong.</b> Switch copy policies to see which one survives all 30 schedules.</p>
+<h1>The account <br>that came <em style="display:inline">back.</em></h1>
+<p>A reader is copying four wallets. A writer is midway through a transfer. <b>Both tables can total $100 while every balance is wrong.</b> Try three copy policies on the same 30 event orders.</p>
+</div>
+<div id="signal">
+  <div id="status"><small id="policy-label"></small><div id="result" role="status" aria-atomic="true"></div></div>
+  <nav aria-label="Jump to"><a class="jump" href="#policies">Policies</a><a class="jump" href="#balances">Wallets</a><a class="jump" href="#orders">Orders</a><a class="jump" id="prooflink" href="#evidence">Proof</a></nav>
 </div>
 <div id="policies" role="group" aria-label="Copy policy"></div>
 <section>
-<article>
+<aside id="balances">
+<div class="line"><small id="case"></small><div class="actions"><button id="restart">First step</button><button id="play">Replay →</button></div></div>
+<div id="steps" role="group" aria-label="Step through this event order"></div>
+<p id="what" aria-live="polite"></p>
+<table aria-label="Wallet balances in the source database and its copy"><thead><tr><th>Wallet</th><th>Current</th><th>Copy</th><th>Difference</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<div class="note"><p id="diagnosis"></p><button id="reveal">Watch B return →</button></div>
+</aside>
+<article id="orders">
 <small id="headline">90 SQLite executions &nbsp; / &nbsp; 3 copy policies</small>
 <h2>Choose an event order.</h2>
 <p>One writer has staged a $1.37 transfer from A to B. Let it commit or roll back. Each square then orders four copies, another transfer and a closure.</p>
@@ -92,13 +312,7 @@ footer button{font-family:Arial,sans-serif;color:var(--green);font-weight:bold}
 <div class="keys"><span><i class="ok"></i>Correct</span><span><i class="hidden"></i>Wrong, totals match</span><span><i class="bad"></i>Wrong total</span></div>
 <details><summary>Inspect the copy statement</summary><pre id="sql"></pre><p id="rule"></p></details>
 </article>
-<aside>
-<div class="line"><small id="case"></small><div class="actions"><button id="restart">Restart</button><button id="play">Replay →</button></div></div>
-<div id="steps" role="group" aria-label="Step through this event order"></div>
-<p id="what" aria-live="polite"></p>
-<table><thead><tr><th>Wallet</th><th>Current</th><th>Copy</th><th>Difference</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
-<div id="result" role="status"></div>
-</aside>
+
 </section>
 <div id="evidence" hidden>
 <div class="line"><h2 id="repeat"></h2><small>Measured on Virtax 0.1.21</small></div>
@@ -108,7 +322,7 @@ footer button{font-family:Arial,sans-serif;color:var(--green);font-weight:bold}
 <summary>Inspect the selected fork</summary><pre id="detail"></pre>
 </details>
 </div>
-<div class="explain">
+<div class="explain" id="explain">
 <div><h2>What stays open?</h2><p>A reader holds a cursor on the old balances. A second connection has staged a transfer. The writer sees $8.63 in A while a third connection still sees $10. Close the reader and a blocked write-ahead log checkpoint succeeds.</p></div>
 <div><h2>Why 15 orders?</h2><p>Copy A through D in order. Fit the 59¢ transfer before the closure in any two of six slots. That makes 15 orders for a commit and 15 for a rollback. We compare all seven states against an independent Python model.</p></div>
 <div><h2>Where did this run?</h2><p id="source"></p></div>
@@ -127,9 +341,11 @@ let method="overwrite",end="commit",order="TMBBBB",step=6,timer;
 const id=(e,o)=>[method,e,o.toLowerCase()].join("-");
 $("#mode").textContent=data.local?"Local SQLite / Race replay":"Virtax / Recorded fork matrix";
 $("#source").textContent=data.local?"These are local SQLite runs with a fresh fixture for each schedule. The backup kept committed rows but lost the pending transaction. The optional Virtax command would restore each schedule from one running guest.":"These traces come from a recorded Virtax run. Each schedule ran on its own fork from a single captured point. The receipt verifier checks internal consistency, not host authenticity.";
+if(!data.records.length)$("#prooflink").href="#explain";
+if(location.protocol==="file:")$(".brand").href="#policies";
 const seconds=x=>(x/1000).toFixed(3)+" s";
 if(data.records.length){
- const repeat=data.records.length>1;
+ const repeat=data.records.length===3;
  $("#evidence").hidden=false;
  $("#mode").textContent="Virtax  /  "+(90*data.records.length)+" recorded forks";
  $("#headline").textContent="90 forks per point  /  3 copy policies";
@@ -201,6 +417,7 @@ function draw(){
   let tr=el("tr",""),gap=(right??0)-(left??0);
   for(let v of [label,left===undefined?"Closed":amount(left),right===undefined?"—":amount(right),delta(gap)])tr.append(el("td",v));
   if(gap)tr.lastChild.className="loss";
+  if(label==="B"&&left===undefined&&right!==undefined)tr.className="returned";
   root.append(tr);
  }
  for(let k=1;k<=4;k++){
@@ -208,11 +425,55 @@ function draw(){
   if(current[k]!==copy[k])bad++;tc+=current[k]||0;ts+=copy[k]||0;
  }
  row("Total",tc,ts,$("tfoot"));
- $("#result").className=bad?"loss":"gain";
+ $("#policy-label").textContent=names[method]+" · "+(end==="commit"?"Commit":"Rollback")+" · Order "+(orders.indexOf(order)+1);
+ $("#result").className=step!==6?"pending":bad?"loss":"gain";
  $("#result").textContent=step!==6?"Step "+(step+1)+" of 7 · Copy in progress":bad?(tc===ts?"Balanced":"Out of balance")+" · "+bad+(bad===1?" wrong wallet":" wrong wallets"):"All balances and closures match.";
+ const closure=c.findIndex(x=>x.action==="M"), copyB=c.findIndex(x=>x.action==="B2");
+ const reaches=copyB>closure;
+ const first=c.findIndex((x,i)=>{
+  if(i===0||!x.action.startsWith("B"))return false;
+  const n=Number(x.action[1]);
+  return Object.fromEntries(x.wallet)[n]!==Object.fromEntries(x.shadow)[n];
+ });
+ const final=c.at(-1),revived=Object.fromEntries(final.shadow)[2]!==undefined;
+ const hint=$("#diagnosis"),go=$("#reveal");
+ let jump=6;
+ if(step<6){
+  hint.textContent=s.retired.includes(2)&&copy[2]!==undefined?"B is closed in the source, but the old copy brought it back.":"This is an intermediate state. The final check compares all four wallets and the total.";
+  go.textContent="Show final check →";
+ }else if(revived){
+  hint.textContent="The reader copied B after it closed. The old $20 returned to the copy.";
+  jump=copyB;go.textContent="See the step that revived B →";
+ }else if(first>=0){
+  const k=Number(c[first].action[1]);
+  hint.textContent=bad?"A stale write changed wallet "+wallet(k)+". Compare the copy with the current balance.":"A later transfer repaired an earlier mismatch. This verdict checks the final state.";
+  jump=first;go.textContent="Find the stale copy →";
+ }else if(reaches){
+  hint.textContent="The reader still had B’s old $20. The closure record kept it out of the copy.";
+  jump=copyB;go.textContent="See the prevented insert →";
+ }else{
+  hint.textContent="B was copied before it closed. The closure removed it from the copy as well.";
+  jump=closure;go.textContent="Inspect the closure →";
+ }
+ go.onclick=()=>{
+  stop();step=jump;draw();
+  const btn=$("#steps").querySelector('[aria-pressed="true"]');
+  btn.focus({preventScroll:true});
+  const area=$("#balances"),bounds=area.getBoundingClientRect();
+  if(bounds.top<$("#signal").offsetHeight||bounds.top>innerHeight*.5)area.scrollIntoView({block:"start"});
+ };
+ if(step!==6&&s.action==="B2"&&s.retired.includes(2)){
+  const back=copy[2]!==undefined;
+  $("#result").className=back?"loss":"pending";
+  $("#result").textContent="Step "+(step+1)+"/7 · B "+(back?"returns with "+amount(copy[2]):"stays closed");
+ }
  $("#sql").textContent=data.copy[method];$("#rule").textContent=info[method];
  if(focus)document.querySelector('[data-key="'+focus+'"]')?.focus({preventScroll:true});
 }
+/* Avoid covering focused controls at high zoom or with large system fonts. */
+function reserve(){document.documentElement.style.setProperty("--sticky",($("#signal").offsetHeight+9)+"px")}
+if("ResizeObserver" in window)new ResizeObserver(reserve).observe($("#signal"));
+window.addEventListener("resize",reserve);
 $("#restart").onclick=()=>{stop();step=0;draw()};
 $("#reset").onclick=()=>{stop();method="overwrite";end="commit";order="TMBBBB";step=6;draw()};
 $("#play").onclick=()=>{
@@ -220,6 +481,6 @@ $("#play").onclick=()=>{
  step=0;draw();$("#play").textContent="Pause";
  timer=setInterval(()=>{step++;draw();if(step===6)stop()},1400)
 };
-draw();
+draw();reserve();
 </script>
 </html>

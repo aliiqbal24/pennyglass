@@ -1,14 +1,54 @@
 # Pennyglass
 
-[Inspect the receipts](https://aliiqbal24.github.io/pennyglass/) · [Watch the demo](https://aliiqbal24.github.io/pennyglass/demo.mp4)
+[Replay a refund](https://aliiqbal24.github.io/pennyglass/refunds.html) · [Watch the film · 2m40s](https://aliiqbal24.github.io/pennyglass/demo.mp4) · [Verify locally](REPLAY.md) · [Download the project](https://aliiqbal24.github.io/pennyglass/Pennyglass.zip)
 
-**Rehearse SQL migrations on copies of the same running machine.**
+**A $21.96 refund just cost $65.88.** The service committed the payment, then died before the app got a reply. Two workers tried to recover it. Each generated a new ID.
+
+Open the [replay](https://aliiqbal24.github.io/pennyglass/refunds.html) and select **Reuse one key twice**. Both workers contend for a write lock. Each gets the same 40-byte receipt. Only $21.96 reaches the ledger. Now choose **One new key** and move the interruption between **Write open** and **Committed**. The caller sees silence either way. The ledger changes by $21.96.
+
+Pennyglass lets you fork a running system at a decision, try different recoveries and fail a build if even one measured case breaks. The replay uses real microVM experiments and synthetic money. It never connects to a payment service.
+
+![One pending request fans out to five interruption points and six recovery choices, with three resulting rows on the receipt](examples/refunds.png)
+
+## What a database backup misses
+
+The last three interruptions have **byte-identical SQLite backups**. At one stop the service has sent nothing. At the next, the app has read 11 bytes. At the last, the remaining 29 bytes are sitting in the kernel. Changing the recovery code on a static copy of the database cannot test what happens when the original connection resumes.
+
+1. An app sends a 32-byte request to a separate process over TCP loopback. After seven bytes are read, the controller captures the entire running Virtax machine.
+2. For each interruption it copies the point’s boot disk and restores a machine from the point. It checks the pending request, advances to the chosen stop, then **captures the restored machine again**.
+3. Six more restores from each stop try different outcomes. In the two-worker cases, worker A holds an open transaction until B actually reports `SQLITE_BUSY`. Only then can A finish and B proceed. The lock order is deliberate. No random scheduler race is required.
+4. All six parents, including the original, finish normally as controls. The verifier checks their final state, the disk and machine relationships, the message bytes, the SQLite snapshots, the two writers and the resource inventory. The guest has a local ledger. Nothing rolls back an outside payment.
+
+| Amount | Successful outcomes | Elapsed incl. cleanup | Receipt |
+|---|---:|---:|---|
+| $21.96 | 17 / 30 | 31.588 s | [JSON](examples/refunds.json) · [log](examples/refunds-log.txt) |
+| $0.01 | 17 / 30 | 30.095 s | [JSON](examples/refunds-cent.json) |
+| $999,999.99 | 17 / 30 | 31.819 s | [JSON](examples/refunds-limit.json) |
+
+Success requires one posting **and** an acknowledgment. The failures are the test finding unsafe policies. Three complete trials on one local nested-KVM worker produced 90 outcomes. Each created 36 machines, six points and 42 disk identities and reported no leftovers. A separate startup stalled before the upper-bound experiment began. We cleaned up and repeated it from a fresh worker. These times describe the completed runs only. Earlier development fixtures are excluded.
+
+### Try it in a terminal
+
+Linux, Python 3.11+ and SQLite 3.37+ with serialization. Run from the repository root. The first command checks evidence. The second re-creates the cases with local child processes and temporary ledgers. Neither needs cloud access or an SDK.
+
+```sh
+python3 judge_refunds.py verify --receipt examples/refunds.json --require-tcp --require parallel
+python3 judge_refunds.py local --cents 1 --require repeat
+```
+
+Substitute `--require renumber` for a failing policy (exit 2). [Run a new Virtax experiment](REPLAY.md) or read the [controller](refunds.py), [guest](refund_guest.py) and [independent checks](judge_refunds.py). Rebuild with `python3 loom/build.py` and `python3 build_site.py ../site`. Tests run with `python3 -m unittest discover -s tests` and `python3 -m unittest test_judge_refunds`.
+
+These are controlled interruption points inside a single guest. A short peek at the receive queue fails the check. The experiment does not cover a remote payment provider, host failure or arbitrary network partitions. Receipt validation checks consistency, without independently attesting the host.
+
+## The invoice experiment
+
+[Explore the invoices](https://aliiqbal24.github.io/pennyglass/) · [Replay 270 backfill forks](https://aliiqbal24.github.io/pennyglass/rolling.html)
 
 A team splits 6,144 invoices into three installments each. The new plan totals exactly $2,588,788.25, down to the penny. It also gets **4,719 invoices wrong**. Invoice 1 picks up three extra cents that belong to other customers.
 
 Pennyglass turns that mistake into a reproducible build failure. It captures a live SQLite process with Virtax, runs competing migrations in parallel on separate copy-on-write machines, and checks each customer's balance against a frozen reference. Every candidate starts with the same open connection and the same in-memory table.
 
-[Watch the 2:47 demo](examples/demo.mp4) · [Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
+[Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
 
 ![Pennyglass mapping 6,144 actual guest records with invoice one selected](examples/preview.png)
 
@@ -166,4 +206,4 @@ The sweeper selects by both `app=pennyglass` and the exact run ID. It stops matc
 
 ## Built for the Virtax holiday hackathon
 
-The controller, resident SQLite process, receipt format, verifier, offline viewer, recovery logic, tests, example SQL, recorded run and demonstration were created for this event. They use the public [Virtax Python SDK](https://docs.virtax.dev/reference/python-sdk). The demo uses a time-aligned replay of measured controller events, captures of the interactive invoice explorer, original explanatory graphics and synthetic narration. Its [English subtitles](examples/demo.srt) use speech-aligned phrase timing.
+The controller, resident SQLite process, receipt format, verifier, offline viewer, recovery logic, tests, example SQL, recorded run and demonstration were created for this event. They use the public [Virtax Python SDK](https://docs.virtax.dev/reference/python-sdk). The film uses browser captures of the working refund explorer, measured controller and CLI output, original explanatory graphics, sound effects and synthetic narration. Its [English subtitles](examples/demo.srt) use speech-aligned phrase timing.

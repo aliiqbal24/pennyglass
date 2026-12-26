@@ -1,291 +1,273 @@
 1
-00:00:00,320 --> 00:00:03,720
-This migration splits every invoice
-into three payments.
+00:00:00,310 --> 00:00:03,830
+One refund. $21.96.
 
 2
-00:00:03,720 --> 00:00:05,490
-The batch balances to the penny.
+00:00:03,830 --> 00:00:05,526
+So why did we pay it three times?
 
 3
-00:00:05,490 --> 00:00:06,617
-Would you ship it?
+00:00:06,420 --> 00:00:08,080
+The first refund went through.
 
 4
-00:00:07,367 --> 00:00:08,777
-Look closer.
+00:00:08,080 --> 00:00:10,150
+But the reply never reached the app.
 
 5
-00:00:08,777 --> 00:00:12,069
-4,719 invoices are wrong.
+00:00:10,150 --> 00:00:11,750
+Two workers tried again.
 
 6
-00:00:12,883 --> 00:00:14,843
-Pennyglass rehearses competing migrations
+00:00:11,750 --> 00:00:13,258
+Each picked a fresh ID.
 
 7
-00:00:14,843 --> 00:00:17,633
-on separate copies of the same
-running machine.
+00:00:14,123 --> 00:00:16,693
+Pennyglass lets us go back
+to that instant,
 
 8
-00:00:17,633 --> 00:00:20,439
-Here's a real run on a single Virtax worker.
+00:00:16,693 --> 00:00:19,286
+change one decision,
+and see exactly what breaks.
 
 9
-00:00:21,383 --> 00:00:23,833
-Inside the guest, a live SQLite connection
+00:00:20,177 --> 00:00:23,817
+This is a test payment,
+inside a real microVM.
 
 10
-00:00:23,833 --> 00:00:27,033
-holds the original invoices
-in a temporary table.
+00:00:23,817 --> 00:00:27,387
+The app talks to a separate process
+over a local TCP connection.
 
 11
-00:00:27,033 --> 00:00:29,767
-Restart that process
-and the reference disappears.
+00:00:27,803 --> 00:00:30,603
+We stop after the service
+reads just seven bytes.
 
 12
-00:00:29,993 --> 00:00:31,663
-We capture a point.
+00:00:30,603 --> 00:00:32,901
+Then we ask Virtax to capture
+the running machine.
 
 13
-00:00:31,663 --> 00:00:34,714
-Then the source commits a new write
-after the snapshot.
+00:00:33,680 --> 00:00:35,970
+From that point we fork five machines.
 
 14
-00:00:34,960 --> 00:00:37,070
-Each candidate gets its own copy
-of the boot disk
+00:00:35,970 --> 00:00:38,403
+Each stops a little further
+into the same refund.
 
 15
-00:00:37,070 --> 00:00:39,200
-and continues from the same point.
+00:00:38,813 --> 00:00:41,163
+Here, the write is still open.
 
 16
-00:00:39,200 --> 00:00:40,985
-No network card required.
+00:00:41,163 --> 00:00:43,213
+Here, it’s committed.
 
 17
-00:00:41,237 --> 00:00:42,817
-Three different machines.
+00:00:43,213 --> 00:00:45,563
+The app sees the same thing either way.
 
 18
-00:00:42,817 --> 00:00:44,517
-The same memory witness.
+00:00:45,563 --> 00:00:46,629
+No reply.
 
 19
-00:00:44,517 --> 00:00:46,186
-None of them saw the later write.
+00:00:47,403 --> 00:00:50,393
+In the last machine,
+the app has read 11 bytes.
 
 20
-00:00:46,803 --> 00:00:48,563
-We read the source again,
+00:00:50,393 --> 00:00:52,586
+The other 29 are waiting in the socket.
 
 21
-00:00:48,563 --> 00:00:50,583
-verify its last commit survived,
+00:00:53,003 --> 00:00:55,813
+These three database backups
+are identical.
 
 22
-00:00:50,583 --> 00:00:53,620
-and remove every test machine,
-disk and point.
+00:00:55,813 --> 00:00:58,546
+Only the running copies tell us
+where the reply is.
 
 23
-00:00:54,317 --> 00:00:57,567
-We ran it again, this time
-recording every installment.
+00:00:59,423 --> 00:01:02,193
+Now we capture each fork,
+and fork it again.
 
 24
-00:00:57,567 --> 00:00:58,577
-Pick any dot.
+00:01:02,193 --> 00:01:03,983
+Six choices at every stop.
 
 25
-00:00:58,577 --> 00:01:01,259
-You're looking at the actual numbers
-from the guest.
+00:01:03,983 --> 00:01:05,714
+Thirty experiments.
 
 26
-00:01:01,503 --> 00:01:04,573
-Invoice one should be $89.19.
+00:01:06,560 --> 00:01:08,470
+Let the original reply arrive.
 
 27
-00:01:04,573 --> 00:01:06,437
-Now it's $89.22.
+00:01:08,470 --> 00:01:09,610
+One refund.
 
 28
-00:01:07,070 --> 00:01:09,090
-Here's where those three cents came from.
+00:01:09,610 --> 00:01:11,880
+Kill the service before it commits
+and give up.
 
 29
-00:01:09,090 --> 00:01:12,612
-The first migration divided by three
-and threw away the remainders.
+00:01:11,880 --> 00:01:12,967
+No refund.
 
 30
-00:01:12,870 --> 00:01:15,960
-The second put a penny on each
-of the first few thousand payments,
+00:01:13,370 --> 00:01:15,830
+Try again with a new ID and it works.
 
 31
-00:01:15,960 --> 00:01:19,011
-even on invoices that already
-divided perfectly.
+00:01:15,830 --> 00:01:17,820
+Move the crash just past the commit,
 
 32
-00:01:19,270 --> 00:01:21,160
-In orange, the amounts are too high.
+00:01:17,820 --> 00:01:19,248
+and now we’ve paid twice.
 
 33
-00:01:21,160 --> 00:01:22,780
-In blue, too low.
+00:01:20,023 --> 00:01:21,483
+Send two retries.
 
 34
-00:01:22,780 --> 00:01:25,801
-$40.88 in each direction.
+00:01:21,483 --> 00:01:25,173
+We hold the first write open and prove
+the second one hits the lock.
 
 35
-00:01:26,007 --> 00:01:27,447
-Now try a refund.
+00:01:25,173 --> 00:01:27,143
+Once it clears, we get three postings.
 
 36
-00:01:27,447 --> 00:01:29,687
-This customer gets three cents too little.
+00:01:27,913 --> 00:01:29,253
+Change just the key.
 
 37
-00:01:29,687 --> 00:01:32,582
-Let's switch branches and keep
-the very same invoice.
+00:01:29,253 --> 00:01:32,943
+Both workers reuse the original,
+and the database honors it once.
 
 38
-00:01:32,837 --> 00:01:35,887
-The third branch keeps each remainder
-on its own invoice.
+00:01:32,943 --> 00:01:35,105
+Even the replies match, byte for byte.
 
 39
-00:01:35,887 --> 00:01:38,331
-Every check passes, even for refunds.
+00:01:35,890 --> 00:01:39,150
+We tested a penny and the largest
+amount the message can carry.
 
 40
-00:01:38,987 --> 00:01:39,757
-One worker.
+00:01:39,150 --> 00:01:40,370
+Same pattern.
 
 41
-00:01:39,757 --> 00:01:42,857
-Just over seven seconds
-from start to verdict.
+00:01:40,370 --> 00:01:43,414
+We logged a stalled startup
+and reran it from a clean worker.
 
 42
-00:01:42,857 --> 00:01:44,757
-Nine seconds with the full audit.
+00:01:44,180 --> 00:01:47,790
+Try the replay, or pick an amount
+and run the test yourself.
 
 43
-00:01:44,757 --> 00:01:46,507
-Both runs caught the same mistakes.
+00:01:47,790 --> 00:01:51,181
+The verifier checks the fork tree,
+the receipts, and what was left behind.
 
 44
-00:01:47,087 --> 00:01:48,947
-What if the migration crashes?
+00:01:51,613 --> 00:01:55,453
+There are no machines, points,
+or disks left from this run.
 
 45
-00:01:48,947 --> 00:01:51,467
-We deliberately referenced
-a missing table.
+00:01:56,323 --> 00:01:58,804
+The same idea works on a live migration.
 
 46
-00:01:51,467 --> 00:01:54,953
-The run failed, and cleanup
-still left nothing behind.
-
-47
-00:01:55,343 --> 00:01:58,293
-An independent check rebuilds
-every payment in Python.
-
-48
-00:01:58,293 --> 00:02:00,983
-Require the wrong migration
-and the build fails.
-
-49
-00:02:00,983 --> 00:02:03,159
-Require the fix and it passes.
-
-50
-00:02:03,810 --> 00:02:06,040
-What happens if customers
-are still moving money?
-
-51
-00:02:06,560 --> 00:02:08,220
+00:01:59,260 --> 00:02:00,920
 We captured an open read cursor
 
-52
-00:02:08,220 --> 00:02:10,840
+47
+00:02:00,920 --> 00:02:03,540
 and an uncommitted transfer
 in the same snapshot.
 
-53
-00:02:11,200 --> 00:02:13,750
+48
+00:02:03,900 --> 00:02:06,450
 From that one point,
 we tested three policies.
 
-54
-00:02:13,840 --> 00:02:15,350
+49
+00:02:06,540 --> 00:02:08,050
 Fifteen operation orders,
 
-55
-00:02:15,350 --> 00:02:17,340
+50
+00:02:08,050 --> 00:02:10,040
 each with a commit or a rollback.
 
-56
-00:02:17,810 --> 00:02:19,060
+51
+00:02:10,510 --> 00:02:11,760
 Watch wallet B.
 
-57
-00:02:19,060 --> 00:02:21,370
+52
+00:02:11,760 --> 00:02:14,070
 We move its money to D, then close it.
 
-58
-00:02:21,700 --> 00:02:24,080
+53
+00:02:14,400 --> 00:02:16,780
 The old copy brings it back with $20.
 
-59
-00:02:24,510 --> 00:02:25,920
+54
+00:02:17,210 --> 00:02:18,620
 Both totals still match.
 
-60
-00:02:26,090 --> 00:02:27,640
+55
+00:02:18,790 --> 00:02:20,340
 Every wallet is wrong.
 
-61
-00:02:28,010 --> 00:02:31,080
+56
+00:02:20,710 --> 00:02:23,780
 Skip existing rows and remember
 which wallets closed.
 
-62
-00:02:31,300 --> 00:02:33,010
+57
+00:02:24,000 --> 00:02:25,710
 Now all 30 cases pass.
 
-63
-00:02:33,410 --> 00:02:35,390
+58
+00:02:26,110 --> 00:02:28,090
 We repeated the experiment twice.
 
-64
-00:02:35,460 --> 00:02:37,480
+59
+00:02:28,160 --> 00:02:30,180
 Across 270 forks,
 
-65
-00:02:37,600 --> 00:02:39,870
+60
+00:02:30,300 --> 00:02:32,570
 every step matched an independent model.
 
-66
-00:02:40,480 --> 00:02:41,730
-Try it yourself.
+61
+00:02:33,210 --> 00:02:34,510
+That’s Pennyglass.
 
-67
-00:02:41,730 --> 00:02:44,974
-Pick an invoice, switch branches,
-and follow the money.
+62
+00:02:34,510 --> 00:02:36,380
+Choose the moment. Change one thing.
+
+63
+00:02:36,380 --> 00:02:37,922
+Keep the evidence.
