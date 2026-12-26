@@ -1,0 +1,269 @@
+{
+  "base": {
+    "file": "d7294ec73f32a8627a90511d133daef4fbabead1ee2f9d1c45c0fcb68c1a4a72",
+    "heap": "d214f8ba63fd295f67a21f1ea166b588",
+    "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+    "role": "ready",
+    "sqlite": "3.54.1"
+  },
+  "branches": {
+    "01-truncate": {
+      "after": {
+        "file": "a58f932f2ba6e561c050424431a5dba73a3158695f0f4dcba7aa7b1305dd448e",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "d7294ec73f32a8627a90511d133daef4fbabead1ee2f9d1c45c0fcb68c1a4a72",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-batch": {
+          "examples": [
+            {
+              "actual": 258873216,
+              "expected": 258878825
+            }
+          ],
+          "failed": 1
+        },
+        "02-invoice": {
+          "examples": [
+            {
+              "actual": 16836,
+              "expected": 16838,
+              "id": 2
+            },
+            {
+              "actual": 24756,
+              "expected": 24757,
+              "id": 3
+            },
+            {
+              "actual": 40593,
+              "expected": 40595,
+              "id": 5
+            }
+          ],
+          "failed": 4096
+        },
+        "03-shape": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_e94d440e87976dca1164",
+      "disk": "dsk_b5d2d55d1978422e738e",
+      "elapsed_us": 57083,
+      "machine": "mch_42f2b136789dfbc8c52d",
+      "point": "pnt_4c3edfc9ddde597ccacf",
+      "ready_ms": 99,
+      "verdict": "fail"
+    },
+    "02-balance": {
+      "after": {
+        "file": "ce1631b0dbfe592d20b63da63def05dd27a5745afe2fe867b7ae19b25ef03bde",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "d7294ec73f32a8627a90511d133daef4fbabead1ee2f9d1c45c0fcb68c1a4a72",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-batch": {
+          "examples": [],
+          "failed": 0
+        },
+        "02-invoice": {
+          "examples": [
+            {
+              "actual": 8922,
+              "expected": 8919,
+              "id": 1
+            },
+            {
+              "actual": 16839,
+              "expected": 16838,
+              "id": 2
+            },
+            {
+              "actual": 24759,
+              "expected": 24757,
+              "id": 3
+            }
+          ],
+          "failed": 4719
+        },
+        "03-shape": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_e94d440e87976dca1164",
+      "disk": "dsk_e7b0858cfd9ceee7a854",
+      "elapsed_us": 86003,
+      "machine": "mch_a24f3b0c88f357906ca4",
+      "point": "pnt_4c3edfc9ddde597ccacf",
+      "ready_ms": 59,
+      "verdict": "fail"
+    },
+    "03-apportion": {
+      "after": {
+        "file": "d2d977b923d5f2089e76ff73b7dc53f6fe41cdf3e7ca0a7f66d5aa512e2ef783",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "d7294ec73f32a8627a90511d133daef4fbabead1ee2f9d1c45c0fcb68c1a4a72",
+        "heap": "d214f8ba63fd295f67a21f1ea166b588",
+        "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-batch": {
+          "examples": [],
+          "failed": 0
+        },
+        "02-invoice": {
+          "examples": [],
+          "failed": 0
+        },
+        "03-shape": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_e94d440e87976dca1164",
+      "disk": "dsk_ce45f4a59d02f8242a6a",
+      "elapsed_us": 60665,
+      "machine": "mch_af95f4fcb40ad30dac05",
+      "point": "pnt_4c3edfc9ddde597ccacf",
+      "ready_ms": 83,
+      "verdict": "pass"
+    }
+  },
+  "capture_ms": 134,
+  "disk": "dsk_985cdfbf36ebbbe22e53",
+  "events": [
+    {
+      "action": "RUN",
+      "detail": "a23e388da328ba77",
+      "ms": 0
+    },
+    {
+      "action": "LIVE",
+      "detail": "mch_f6fba1fbeec9c4e44ad6",
+      "ms": 5521
+    },
+    {
+      "action": "HEAP WITNESS",
+      "detail": "d214f8ba63fd295f67a21f1ea166b588",
+      "ms": 5746
+    },
+    {
+      "action": "CAPTURE",
+      "detail": "pnt_4c3edfc9ddde597ccacf",
+      "ms": 5881
+    },
+    {
+      "action": "SOURCE COMMIT",
+      "detail": "0dbb7e16a356c11a",
+      "ms": 6069
+    },
+    {
+      "action": "FORK 02-balance",
+      "detail": "mch_a24f3b0c88f357906ca4",
+      "ms": 6129
+    },
+    {
+      "action": "FORK 03-apportion",
+      "detail": "mch_af95f4fcb40ad30dac05",
+      "ms": 6154
+    },
+    {
+      "action": "FORK 01-truncate",
+      "detail": "mch_42f2b136789dfbc8c52d",
+      "ms": 6169
+    },
+    {
+      "action": "PASS 03-apportion",
+      "detail": "01-batch=0   02-invoice=0   03-shape=0",
+      "ms": 6609
+    },
+    {
+      "action": "FAIL 01-truncate",
+      "detail": "01-batch=1   02-invoice=4096   03-shape=0",
+      "ms": 6643
+    },
+    {
+      "action": "FAIL 02-balance",
+      "detail": "01-batch=0   02-invoice=4719   03-shape=0",
+      "ms": 6646
+    },
+    {
+      "action": "SOURCE INTACT",
+      "detail": "0dbb7e16a356c11a",
+      "ms": 6973
+    },
+    {
+      "action": "RETIRED",
+      "detail": "0 machines / 0 points / 0 disks",
+      "ms": 7083
+    },
+    {
+      "action": "ACCEPTED",
+      "detail": "03-apportion",
+      "ms": 7384
+    }
+  ],
+  "files": {
+    "candidates/01-truncate": "42d1f90121f9931d56198d34488226f430c1f6fbbb898d08c4256081ed0644bf",
+    "candidates/02-balance": "f95170a7f0f294c2e19efb591302f2260a746e58274a49c6cdd2f4473928f6d1",
+    "candidates/03-apportion": "d5f3b7454163b375848762b0d81a96b55a1cd3684e68cf36f97cfb9969088439",
+    "checks/01-batch": "cbca91d607d3bac8125c5f5aa89c79746057d40fd6f86eb022c6600911a327e8",
+    "checks/02-invoice": "21906c79dcf19a01c29b1fe275e7cfa621cae4de61c8bc532c2602e6a32746c3",
+    "checks/03-shape": "43c25b54b9b38dfdc62678d6b4d33ea5334850c5f6f4c7f20b9f21a7c477414e",
+    "freeze.sql": "c2d1d9777d4d6c82b39ff0e686da96e98ba201684c642643c46f37e525b7baf1",
+    "seed.sql": "a27651fa05d231678e398a16d2a86537cb5c8800e5f4708c621ca9ea308f19b3"
+  },
+  "image": "docker.io/library/python:3.13-alpine",
+  "point": "pnt_4c3edfc9ddde597ccacf",
+  "point_disk": "dsk_e94d440e87976dca1164",
+  "remaining": {
+    "disk": [],
+    "machine": [],
+    "point": []
+  },
+  "resident_sha256": "fa16e8126f4e914fb2cce443e827f2d5388c82b03efbefa500a9fe2c28e6ff75",
+  "run": "a23e388da328ba77",
+  "source": "mch_f6fba1fbeec9c4e44ad6",
+  "source_after": {
+    "file": "0dbb7e16a356c11ad48e507798d6360d4a4a9703388ccaff6ad78dce7449a8f1",
+    "heap": "d214f8ba63fd295f67a21f1ea166b588",
+    "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+    "role": "source",
+    "sqlite": "3.54.1"
+  },
+  "source_final": {
+    "file": "0dbb7e16a356c11ad48e507798d6360d4a4a9703388ccaff6ad78dce7449a8f1",
+    "heap": "d214f8ba63fd295f67a21f1ea166b588",
+    "memory": "a5cc1dfd4556719b284da0976ab8b54c0625a6dd24a25a81cc8ef87c1b6320ce",
+    "role": "source",
+    "sqlite": "3.54.1"
+  },
+  "utc": "2026-12-26T12:02:11.010040+00:00"
+}

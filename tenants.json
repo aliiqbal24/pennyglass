@@ -1,0 +1,248 @@
+{
+  "base": {
+    "file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373",
+    "heap": "04ec15ce304e2b4af23428da774c5894",
+    "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+    "role": "ready",
+    "sqlite": "3.54.1"
+  },
+  "branches": {
+    "01-global": {
+      "after": {
+        "file": "c5f17ab5d9725e5ec153bf79a25ddff6dc35e4b98324c8a32f7a051aafff8ddc",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-identity": {
+          "examples": [
+            {
+              "local_id": 1,
+              "tenant": "blue"
+            },
+            {
+              "local_id": 2,
+              "tenant": "blue"
+            }
+          ],
+          "failed": 2
+        },
+        "02-latest": {
+          "examples": [],
+          "failed": 0
+        },
+        "03-duplicate": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_9d5e93248b2e39066d1f",
+      "disk": "dsk_b0e74d17b95ba2947cf8",
+      "elapsed_us": 11389,
+      "machine": "mch_9f7e4e315fd94e8392fb",
+      "point": "pnt_e842ccc738f607dabf21",
+      "ready_ms": 75,
+      "verdict": "fail"
+    },
+    "02-unstable": {
+      "after": {
+        "file": "7666e081091a135ec4af375608f3e37145032690e52dc0388d248e39b76ab17a",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-identity": {
+          "examples": [],
+          "failed": 0
+        },
+        "02-latest": {
+          "examples": [
+            {
+              "actual": "Sea",
+              "expected": "Sky",
+              "local_id": 3,
+              "tenant": "blue"
+            }
+          ],
+          "failed": 1
+        },
+        "03-duplicate": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_9d5e93248b2e39066d1f",
+      "disk": "dsk_6e6e1b8435216f1e799d",
+      "elapsed_us": 11310,
+      "machine": "mch_9cf05e59b2e7eb4c3754",
+      "point": "pnt_e842ccc738f607dabf21",
+      "ready_ms": 76,
+      "verdict": "fail"
+    },
+    "03-composite": {
+      "after": {
+        "file": "b17897c4e08215e648ebacd09dc569ca4d98f9d55e418e9a5f529fce25a67388",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "spent",
+        "sqlite": "3.54.1"
+      },
+      "before": {
+        "file": "0a3697b50176f953b0d36e2aa4bf67a8e097348e509914c2c585a0fcc9402373",
+        "heap": "04ec15ce304e2b4af23428da774c5894",
+        "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+        "role": "ready",
+        "sqlite": "3.54.1"
+      },
+      "checks": {
+        "01-identity": {
+          "examples": [],
+          "failed": 0
+        },
+        "02-latest": {
+          "examples": [],
+          "failed": 0
+        },
+        "03-duplicate": {
+          "examples": [],
+          "failed": 0
+        }
+      },
+      "copied_from": "dsk_9d5e93248b2e39066d1f",
+      "disk": "dsk_9776861782c7fe1ae21f",
+      "elapsed_us": 10787,
+      "machine": "mch_9e3d211af84209df9393",
+      "point": "pnt_e842ccc738f607dabf21",
+      "ready_ms": 60,
+      "verdict": "pass"
+    }
+  },
+  "capture_ms": 158,
+  "disk": "dsk_618b1047251f7e81acaf",
+  "events": [
+    {
+      "action": "RUN",
+      "detail": "906ccfdb71611b21",
+      "ms": 0
+    },
+    {
+      "action": "LIVE",
+      "detail": "mch_e30ba0c811ac3718f74b",
+      "ms": 6290
+    },
+    {
+      "action": "HEAP WITNESS",
+      "detail": "04ec15ce304e2b4af23428da774c5894",
+      "ms": 6517
+    },
+    {
+      "action": "CAPTURE",
+      "detail": "pnt_e842ccc738f607dabf21",
+      "ms": 6676
+    },
+    {
+      "action": "SOURCE COMMIT",
+      "detail": "abf605af7f3f8d16",
+      "ms": 6863
+    },
+    {
+      "action": "FORK 03-composite",
+      "detail": "mch_9e3d211af84209df9393",
+      "ms": 6924
+    },
+    {
+      "action": "FORK 01-global",
+      "detail": "mch_9f7e4e315fd94e8392fb",
+      "ms": 6939
+    },
+    {
+      "action": "FORK 02-unstable",
+      "detail": "mch_9cf05e59b2e7eb4c3754",
+      "ms": 6940
+    },
+    {
+      "action": "FAIL 01-global",
+      "detail": "01-identity=2   02-latest=0   03-duplicate=0",
+      "ms": 7336
+    },
+    {
+      "action": "PASS 03-composite",
+      "detail": "01-identity=0   02-latest=0   03-duplicate=0",
+      "ms": 7361
+    },
+    {
+      "action": "FAIL 02-unstable",
+      "detail": "01-identity=0   02-latest=1   03-duplicate=0",
+      "ms": 7364
+    },
+    {
+      "action": "SOURCE INTACT",
+      "detail": "abf605af7f3f8d16",
+      "ms": 7740
+    },
+    {
+      "action": "RETIRED",
+      "detail": "0 machines / 0 points / 0 disks",
+      "ms": 7833
+    },
+    {
+      "action": "ACCEPTED",
+      "detail": "03-composite",
+      "ms": 8134
+    }
+  ],
+  "files": {
+    "candidates/01-global": "564e30e11b53a74c808707f90ea0f9274e2ba57d85454047cee9f993ee14ea40",
+    "candidates/02-unstable": "40ea0827940d34fd016b8f92607f274ae600dd991019dd2acc00e8818183f2e6",
+    "candidates/03-composite": "6763c574618909de4d8642f60d800e513dec5921434739651569cb3ec3395421",
+    "checks/01-identity": "6dd7117799dbdf72f785b97f18544d9f18f7e382911aa901cc7b003e041fdedd",
+    "checks/02-latest": "d4975c96e8d6cb7894ebf6d84e371e977dc1de4245c290c4acad580745143189",
+    "checks/03-duplicate": "a74687084e4b76753848ca1efb330d35c39392f2a197fd8eb24092cd7c9e76d2",
+    "freeze.sql": "72ee812255945ccb5cb0a02e4b18b7104e7f9a2522f70fd03e66cb96ee3c8544",
+    "seed.sql": "a06ef7b834b71a34407cfbe462599187f6deaa95961e1ac8394d17614b76658b"
+  },
+  "image": "docker.io/library/python:3.13-alpine",
+  "point": "pnt_e842ccc738f607dabf21",
+  "point_disk": "dsk_9d5e93248b2e39066d1f",
+  "remaining": {
+    "disk": [],
+    "machine": [],
+    "point": []
+  },
+  "resident_sha256": "fa16e8126f4e914fb2cce443e827f2d5388c82b03efbefa500a9fe2c28e6ff75",
+  "run": "906ccfdb71611b21",
+  "source": "mch_e30ba0c811ac3718f74b",
+  "source_after": {
+    "file": "abf605af7f3f8d1635ad5c6fa036852b63607f1982dbcdb7c3e4348800d59b5c",
+    "heap": "04ec15ce304e2b4af23428da774c5894",
+    "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+    "role": "source",
+    "sqlite": "3.54.1"
+  },
+  "source_final": {
+    "file": "abf605af7f3f8d1635ad5c6fa036852b63607f1982dbcdb7c3e4348800d59b5c",
+    "heap": "04ec15ce304e2b4af23428da774c5894",
+    "memory": "60ecde887b0ab292d549fbb1049e1c85181a9fce7d58844c45fef34488cd86aa",
+    "role": "source",
+    "sqlite": "3.54.1"
+  },
+  "utc": "2026-12-26T12:08:19.540154+00:00"
+}

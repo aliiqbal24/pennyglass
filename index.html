@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennyglass · A migration under the microscope</title>
+    <meta
+      name="description"
+      content="Audit 6,144 invoices across three real Virtax forks. Follow the stray cents, inspect the SQL, and verify the run."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"
+        ><img src="mark.svg" width="37" height="37" alt="" />Pennyglass</a
+      >
+      <nav>
+        <a href="#engine">How it runs</a><a href="#proof">Evidence</a
+        ><button class="watch">
+          <span aria-hidden="true">▶</span> Watch 1:21
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="wrap mast">
+        <div>
+          <span class="tag">Virtax &nbsp; / &nbsp; Migration rehearsal</span>
+          <h1>The total is right.<br /><em>4,719 invoices are wrong.</em></h1>
+        </div>
+        <p>
+          Split every invoice into three payments. If you spread leftover cents
+          across the whole batch, <strong>$40.88</strong> in extra charges
+          cancels out <strong>$40.88</strong> in shortfalls. See who pays the
+          difference.
+        </p>
+      </div>
+      <section class="wrap" aria-label="Invoice explorer">
+        <div id="picks" role="group" aria-label="Choose migration"></div>
+        <div class="ledger">
+          <div class="map">
+            <div class="line">
+              <span class="tag" id="counts">6,144 invoices</span
+              ><button id="sql">View SQL ↗</button>
+            </div>
+            <div class="viz">
+              <canvas
+                id="dots"
+                width="1152"
+                height="768"
+                tabindex="0"
+                aria-label="Invoice grid. Arrow keys move between invoices. You can also enter an invoice number in the detail panel."
+              ></canvas>
+              <div id="halo"></div>
+            </div>
+            <div id="legend" class="line"></div>
+          </div>
+          <div class="receipt">
+            <div class="line">
+              <span class="tag">Recorded in guest</span
+              ><button id="refund">Try a refund ↗</button>
+            </div>
+            <div class="line select">
+              <label for="invoice"
+                >Invoice <span>#</span
+                ><input
+                  type="number"
+                  id="invoice"
+                  min="1"
+                  max="6144"
+                  value="1"
+                  inputmode="numeric"
+                  aria-label="Invoice number"
+              /></label>
+              <div class="buttons">
+                <button aria-label="Previous invoice" id="back">←</button
+                ><button aria-label="Next invoice" id="next">→</button>
+              </div>
+            </div>
+            <div class="line amounts">
+              <span>Original</span><strong id="original"></strong>
+            </div>
+            <div id="split"></div>
+            <div class="line amounts">
+              <span>Scheduled</span><strong id="scheduled"></strong>
+            </div>
+            <div class="line balance" role="status">
+              <span id="message"></span><strong id="diff"></strong>
+            </div>
+            <p id="explanation"></p>
+            <button class="green" id="resolve"></button>
+          </div>
+        </div>
+        <div class="line below">
+          <span
+            >Each dot is one invoice. Select any dot to compare its three
+            recorded payments.</span
+          >
+          <div><span>Batch difference</span> <strong id="net"></strong></div>
+        </div>
+      </section>
+      <section id="engine">
+        <div class="wrap">
+          <div class="line">
+            <span class="tag">Under the hood &nbsp; / &nbsp; Virtax 0.1.21</span
+            ><a href="ledger.json">Inspect raw receipt ↗</a>
+          </div>
+          <h2>One connection.<br /><em>Three futures.</em></h2>
+          <div class="stage">
+            <article>
+              <div class="track">
+                <span class="tag">Recorded events</span><span id="clock"></span>
+              </div>
+              <div class="rail"><div id="progress"></div></div>
+              <div id="replay" class="blueprint"></div>
+              <button id="play">↻ Replay 9.2 seconds</button>
+            </article>
+            <article class="how">
+              <h3>Capture a running process</h3>
+              <p>
+                The source holds the original rows in a temporary SQLite table.
+                A disk alone would lose it. The Virtax point preserves the open
+                connection, memory and disk together.
+              </p>
+              <h3>Change the source after capture</h3>
+              <p>
+                A new write changes the source fingerprint. Each fork must see
+                the earlier fingerprint and the same in-memory reference before
+                SQL can run. Each gets its own copy-on-write disk and no network
+                interface.
+              </p>
+              <h3>Check the source again</h3>
+              <p>
+                The later write survived all three migrations. The controller
+                removed every test machine, point and disk.
+                <a href="fault.txt">See cleanup after a SQL error ↗</a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="proof">
+        <span class="tag">Reproduce the result</span>
+        <h2>Keep the evidence.</h2>
+        <div class="stage">
+          <div>
+            <p>
+              The explorer reads all 55,296 installment amounts from a second
+              Virtax run with invoice logging enabled. It recalculates each
+              mismatch in this browser. The earlier run in the film kept three
+              sample errors per check. Both used identical synthetic invoices
+              and SQL.
+            </p>
+            <p>
+              One Ubuntu worker hosted the guests under nested KVM. Timings
+              describe individual runs. The verifier checks consistency without
+              authenticating the host.
+            </p>
+            <a class="green" href="Pennyglass.zip" download
+              >Download source &amp; tests ↓</a
+            >
+          </div>
+          <div class="files">
+            <a href="report.html"
+              >Original run <span>Interactive report ↗</span></a
+            >
+            <a href="tenants.html"
+              >Second case <span>Tenant isolation ↗</span></a
+            >
+            <a href="ledger.json">Complete invoice data <span>JSON ↗</span></a>
+            <a href="controller.txt">Controller output <span>Log ↗</span></a>
+            <a href="demo.mp4">Narrated walkthrough <span>MP4 ↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap line">
+      <span class="tag">Pennyglass</span><a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog id="film">
+      <div class="line">
+        <strong>Inside Pennyglass</strong><button class="close">Close ×</button>
+      </div>
+      <video src="demo.mp4" controls preload="none" playsinline>
+        <track
+          src="captions.vtt"
+          kind="captions"
+          srclang="en"
+          label="English"
+        />
+      </video>
+    </dialog>
+    <dialog id="queries">
+      <div class="line">
+        <strong>Guest SQL</strong><button class="close">Close ×</button>
+      </div>
+      <h3 id="sqlName"></h3>
+      <pre id="code"></pre>
+      <h3>Per-invoice check</h3>
+      <pre id="check"></pre>
+    </dialog>
+    <noscript
+      >JavaScript enables this walkthrough.
+      <a href="demo.mp4">Watch the demonstration</a> or
+      <a href="ledger.json">open the data</a>.</noscript
+    >
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

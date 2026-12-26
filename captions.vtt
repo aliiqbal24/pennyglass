@@ -1,0 +1,100 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:04.641
+A migration splits six thousand, one
+hundred and forty four invoices into three
+
+2
+00:00:04.641 --> 00:00:08.243
+payments each. The batch balances to the
+penny. Would you ship it?
+
+3
+00:00:09.063 --> 00:00:13.539
+Look closer. Four thousand, seven hundred
+and nineteen invoices are wrong.
+
+4
+00:00:14.629 --> 00:00:19.017
+Pennyglass rehearses competing migrations
+on separate copies of the same running
+
+5
+00:00:19.017 --> 00:00:21.996
+machine. Here's a real run, on a single
+Virtax worker.
+
+6
+00:00:22.436 --> 00:00:27.272
+Inside the guest, a live SQLite connection
+holds the original invoices in a temporary
+
+7
+00:00:27.272 --> 00:00:30.589
+table. Restart that process, and the
+reference disappears.
+
+8
+00:00:31.029 --> 00:00:35.539
+We capture a point. Then the source commits
+a new write, after the snapshot.
+
+9
+00:00:35.979 --> 00:00:40.065
+Each candidate gets its own copy of the
+boot disk and continues from the same
+
+10
+00:00:40.065 --> 00:00:41.794
+point. No network card required.
+
+11
+00:00:42.234 --> 00:00:46.974
+Three different machines. The same memory
+witness. None of them saw the later write.
+
+12
+00:00:47.794 --> 00:00:51.839
+The first migration drops leftover cents.
+The second balances the whole batch by
+
+13
+00:00:51.839 --> 00:00:53.437
+moving money between customers.
+
+14
+00:00:54.057 --> 00:00:58.272
+Invoice one should be eighty nine dollars
+and nineteen cents. Now it's eighty nine
+
+15
+00:00:58.272 --> 00:01:00.101
+twenty two. Somebody else's change.
+
+16
+00:01:00.741 --> 00:01:05.318
+The third branch keeps each remainder on
+its own invoice. Every check passes, even
+
+17
+00:01:05.318 --> 00:01:06.035
+for refunds.
+
+18
+00:01:06.475 --> 00:01:11.525
+We read the source again, verify its last
+commit survived, and remove every test
+
+19
+00:01:11.525 --> 00:01:13.083
+machine, disk and point.
+
+20
+00:01:13.903 --> 00:01:18.622
+Keep the receipt. Recheck it offline, or
+make a passing branch a requirement in your
+
+21
+00:01:18.622 --> 00:01:19.011
+build.

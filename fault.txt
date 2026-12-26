@@ -1,0 +1,18 @@
+  0.000s   RUN              542792f0ed913893
+  5.548s   LIVE             mch_1c2c18d4297d7f73c98a
+  5.795s   HEAP WITNESS     ecdb04502074b0d64921b27443f8a7ff
+  5.936s   CAPTURE          pnt_0769b5dd4c2a5a0bce08
+  6.129s   SOURCE COMMIT    09949e375c6b171f
+  6.186s   FORK 01-truncate mch_fa9dc80060ed440a15c1
+  6.201s   FORK 03-apportion mch_de4da5c07be7decb3815
+  6.231s   FORK 02-balance  mch_942c62a2cfa0bb23c92f
+  6.670s   FAIL 01-truncate 01-batch=1   02-invoice=4096   03-shape=0
+  6.694s   PASS 03-apportion 01-batch=0   02-invoice=0   03-shape=0
+  6.708s   FAIL 02-balance  01-batch=0   02-invoice=4719   03-shape=0
+  7.011s   FORK 04-bad      mch_a5176c1247e810654b98
+  7.599s   RETIRED          0 machines / 0 points / 0 disks
+ValueError: no such table: missing
+SQL failure rc=1
+No machines.
+No points.
+No disks.
