@@ -8,7 +8,7 @@ A team splits 6,144 invoices into three installments each. The new plan totals e
 
 Pennyglass turns that mistake into a reproducible build failure. It captures a live SQLite process with Virtax, runs competing migrations in parallel on separate copy-on-write machines, and checks each customer's balance against a frozen reference. Every candidate starts with the same open connection and the same in-memory table.
 
-[Watch the 81-second demo](examples/demo.mp4) · [Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
+[Watch the 2:10 demo](examples/demo.mp4) · [Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
 
 ![Pennyglass mapping 6,144 actual guest records with invoice one selected](examples/preview.png)
 
@@ -30,7 +30,7 @@ Open `examples/report.html` locally. Select a candidate for its SQL and first mi
 
 ## Walk every installment
 
-The film shows the first run, which records up to three bad examples per check. A [second live invoice run](examples/ledger.json) adds a read-only audit query in each guest. The controller retrieves 6,144 signed invoice amounts and all 18,432 scheduled payments from each branch before teardown. It keeps this extra data out of the verdict calculation. Both runs found identical violation counts.
+The film begins with the first run, which records up to three bad examples per check. A [second live invoice run](examples/ledger.json) adds a read-only audit query in each guest. The controller retrieves 6,144 signed invoice amounts and all 18,432 scheduled payments from each branch before teardown. It keeps this extra data out of the verdict calculation. Both runs found identical violation counts.
 
 ```sh
 python pennyglass.py verify --audit-invoices --receipt examples/ledger.json
@@ -104,4 +104,4 @@ The sweeper selects by both `app=pennyglass` and the exact run ID. It stops matc
 
 ## Built for the Virtax holiday hackathon
 
-The controller, resident SQLite process, receipt format, verifier, offline viewer, recovery logic, tests, example SQL, recorded run and demonstration were created for this event. They use the public [Virtax Python SDK](https://docs.virtax.dev/reference/python-sdk). The demo uses a time-aligned replay of measured controller events, captures of the real report, original explanatory graphics and synthetic narration. Its [English subtitles](examples/demo.srt) use approximate phrase timing.
+The controller, resident SQLite process, receipt format, verifier, offline viewer, recovery logic, tests, example SQL, recorded run and demonstration were created for this event. They use the public [Virtax Python SDK](https://docs.virtax.dev/reference/python-sdk). The demo uses a time-aligned replay of measured controller events, captures of the interactive invoice explorer, original explanatory graphics and synthetic narration. Its [English subtitles](examples/demo.srt) use speech-aligned phrase timing.

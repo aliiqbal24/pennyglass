@@ -1,98 +1,223 @@
 1
-00:00:00,340 --> 00:00:04,641
-A migration splits six thousand, one
-hundred and forty four invoices into three
+00:00:00,320 --> 00:00:03,720
+This migration splits every invoice
+into three payments.
 
 2
-00:00:04,641 --> 00:00:08,243
-payments each. The batch balances to the
-penny. Would you ship it?
+00:00:03,720 --> 00:00:05,490
+The batch balances to the penny.
 
 3
-00:00:09,063 --> 00:00:13,539
-Look closer. Four thousand, seven hundred
-and nineteen invoices are wrong.
+00:00:05,490 --> 00:00:06,617
+Would you ship it?
 
 4
-00:00:14,629 --> 00:00:19,017
-Pennyglass rehearses competing migrations
-on separate copies of the same running
+00:00:07,367 --> 00:00:08,777
+Look closer.
 
 5
-00:00:19,017 --> 00:00:21,996
-machine. Here's a real run, on a single
-Virtax worker.
+00:00:08,777 --> 00:00:12,069
+4,719 invoices are wrong.
 
 6
-00:00:22,436 --> 00:00:27,272
-Inside the guest, a live SQLite connection
-holds the original invoices in a temporary
+00:00:12,883 --> 00:00:14,843
+Pennyglass rehearses competing migrations
 
 7
-00:00:27,272 --> 00:00:30,589
-table. Restart that process, and the
-reference disappears.
+00:00:14,843 --> 00:00:17,633
+on separate copies of the same
+running machine.
 
 8
-00:00:31,029 --> 00:00:35,539
-We capture a point. Then the source commits
-a new write, after the snapshot.
+00:00:17,633 --> 00:00:20,439
+Here's a real run on a single Virtax worker.
 
 9
-00:00:35,979 --> 00:00:40,065
-Each candidate gets its own copy of the
-boot disk and continues from the same
+00:00:21,383 --> 00:00:23,833
+Inside the guest, a live SQLite connection
 
 10
-00:00:40,065 --> 00:00:41,794
-point. No network card required.
+00:00:23,833 --> 00:00:27,033
+holds the original invoices
+in a temporary table.
 
 11
-00:00:42,234 --> 00:00:46,974
-Three different machines. The same memory
-witness. None of them saw the later write.
+00:00:27,033 --> 00:00:29,767
+Restart that process
+and the reference disappears.
 
 12
-00:00:47,794 --> 00:00:51,839
-The first migration drops leftover cents.
-The second balances the whole batch by
+00:00:29,993 --> 00:00:31,663
+We capture a point.
 
 13
-00:00:51,839 --> 00:00:53,437
-moving money between customers.
+00:00:31,663 --> 00:00:34,714
+Then the source commits a new write
+after the snapshot.
 
 14
-00:00:54,057 --> 00:00:58,272
-Invoice one should be eighty nine dollars
-and nineteen cents. Now it's eighty nine
+00:00:34,960 --> 00:00:37,070
+Each candidate gets its own copy
+of the boot disk
 
 15
-00:00:58,272 --> 00:01:00,101
-twenty two. Somebody else's change.
+00:00:37,070 --> 00:00:39,200
+and continues from the same point.
 
 16
-00:01:00,741 --> 00:01:05,318
-The third branch keeps each remainder on
-its own invoice. Every check passes, even
+00:00:39,200 --> 00:00:40,985
+No network card required.
 
 17
-00:01:05,318 --> 00:01:06,035
-for refunds.
+00:00:41,237 --> 00:00:42,817
+Three different machines.
 
 18
-00:01:06,475 --> 00:01:11,525
-We read the source again, verify its last
-commit survived, and remove every test
+00:00:42,817 --> 00:00:44,517
+The same memory witness.
 
 19
-00:01:11,525 --> 00:01:13,083
-machine, disk and point.
+00:00:44,517 --> 00:00:46,186
+None of them saw the later write.
 
 20
-00:01:13,903 --> 00:01:18,622
-Keep the receipt. Recheck it offline, or
-make a passing branch a requirement in your
+00:00:46,803 --> 00:00:48,563
+We read the source again,
 
 21
-00:01:18,622 --> 00:01:19,011
-build.
+00:00:48,563 --> 00:00:50,583
+verify its last commit survived,
+
+22
+00:00:50,583 --> 00:00:53,620
+and remove every test machine,
+disk and point.
+
+23
+00:00:54,317 --> 00:00:57,567
+We ran it again, this time
+recording every installment.
+
+24
+00:00:57,567 --> 00:00:58,577
+Pick any dot.
+
+25
+00:00:58,577 --> 00:01:01,259
+You're looking at the actual numbers
+from the guest.
+
+26
+00:01:01,503 --> 00:01:04,573
+Invoice one should be $89.19.
+
+27
+00:01:04,573 --> 00:01:06,437
+Now it's $89.22.
+
+28
+00:01:07,070 --> 00:01:09,090
+Here's where those three cents came from.
+
+29
+00:01:09,090 --> 00:01:12,612
+The first migration divided by three
+and threw away the remainders.
+
+30
+00:01:12,870 --> 00:01:15,960
+The second put a penny on each
+of the first few thousand payments,
+
+31
+00:01:15,960 --> 00:01:19,011
+even on invoices that already
+divided perfectly.
+
+32
+00:01:19,270 --> 00:01:21,160
+In orange, the amounts are too high.
+
+33
+00:01:21,160 --> 00:01:22,780
+In blue, too low.
+
+34
+00:01:22,780 --> 00:01:25,801
+$40.88 in each direction.
+
+35
+00:01:26,007 --> 00:01:27,447
+Now try a refund.
+
+36
+00:01:27,447 --> 00:01:29,687
+This customer gets three cents too little.
+
+37
+00:01:29,687 --> 00:01:32,582
+Let's switch branches and keep
+the very same invoice.
+
+38
+00:01:32,837 --> 00:01:35,887
+The third branch keeps each remainder
+on its own invoice.
+
+39
+00:01:35,887 --> 00:01:38,331
+Every check passes, even for refunds.
+
+40
+00:01:38,987 --> 00:01:39,757
+One worker.
+
+41
+00:01:39,757 --> 00:01:42,857
+Just over seven seconds
+from start to verdict.
+
+42
+00:01:42,857 --> 00:01:44,757
+Nine seconds with the full audit.
+
+43
+00:01:44,757 --> 00:01:46,507
+Both runs caught the same mistakes.
+
+44
+00:01:47,087 --> 00:01:48,947
+What if the migration crashes?
+
+45
+00:01:48,947 --> 00:01:51,467
+We deliberately referenced
+a missing table.
+
+46
+00:01:51,467 --> 00:01:54,953
+The run failed, and cleanup
+still left nothing behind.
+
+47
+00:01:55,343 --> 00:01:58,293
+An independent check rebuilds
+every payment in Python.
+
+48
+00:01:58,293 --> 00:02:00,983
+Require the wrong migration
+and the build fails.
+
+49
+00:02:00,983 --> 00:02:03,159
+Require the fix and it passes.
+
+50
+00:02:03,880 --> 00:02:05,130
+Try it yourself.
+
+51
+00:02:05,130 --> 00:02:08,374
+Pick an invoice, switch branches,
+and follow the money.
