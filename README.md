@@ -72,7 +72,7 @@ Open `examples/report.html` locally. Select a candidate for its SQL and first mi
 
 ## Walk every installment
 
-The film begins with the first run, which records up to three bad examples per check. A [second live invoice run](examples/ledger.json) adds a read-only audit query in each guest. The controller retrieves 6,144 signed invoice amounts and all 18,432 scheduled payments from each branch before teardown. It keeps this extra data out of the verdict calculation. Both runs found identical violation counts.
+The first invoice run records up to three bad examples per check. A [second live invoice run](examples/ledger.json) adds a read-only audit query in each guest. The controller retrieves 6,144 signed invoice amounts and all 18,432 scheduled payments from each branch before teardown. It keeps this extra data out of the verdict calculation. Both runs found identical violation counts.
 
 ```sh
 python pennyglass.py verify --audit-invoices --receipt examples/ledger.json
