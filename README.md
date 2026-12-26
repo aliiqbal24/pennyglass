@@ -8,7 +8,7 @@ A team splits 6,144 invoices into three installments each. The new plan totals e
 
 Pennyglass turns that mistake into a reproducible build failure. It captures a live SQLite process with Virtax, runs competing migrations in parallel on separate copy-on-write machines, and checks each customer's balance against a frozen reference. Every candidate starts with the same open connection and the same in-memory table.
 
-[Watch the 2:10 demo](examples/demo.mp4) · [Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
+[Watch the 2:47 demo](examples/demo.mp4) · [Inspect the run receipt](examples/receipt.json) · [Download the offline viewer](examples/report.html) · [Read the controller log](examples/controller.txt)
 
 ![Pennyglass mapping 6,144 actual guest records with invoice one selected](examples/preview.png)
 
@@ -97,7 +97,7 @@ Four wallets hold $100. A live backfill copies old balances while the source pro
 | Skip rows that already exist | 24 / 30 | 0 |
 | Skip existing rows and honor closures | 30 / 30 | 0 |
 
-After making the film, we ran this experiment three times on the same single Virtax 0.1.21 worker. Each trial captured **one point with both transactions open** and restored it on 90 distinct machines. All 270 fork traces matched the independent Python model and a [separately seeded local SQLite control](examples/rolling.json). Every source retained its own later commit. After each trial both the controller and a separate CLI inventory found zero machines, points and disks.
+We ran this experiment three times on the same single Virtax 0.1.21 worker. Each trial captured **one point with both transactions open** and restored it on 90 distinct machines. All 270 fork traces matched the independent Python model and a [separately seeded local SQLite control](examples/rolling.json). Every source retained its own later commit. After each trial both the controller and a separate CLI inventory found zero machines, points and disks.
 
 | Raw receipt | Parallel jobs | Capture | Fork p50 | Fork p95 | 90-branch window | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

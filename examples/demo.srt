@@ -214,10 +214,78 @@ and the build fails.
 Require the fix and it passes.
 
 50
-00:02:03,880 --> 00:02:05,130
-Try it yourself.
+00:02:03,810 --> 00:02:06,040
+What happens if customers
+are still moving money?
 
 51
-00:02:05,130 --> 00:02:08,374
+00:02:06,560 --> 00:02:08,220
+We captured an open read cursor
+
+52
+00:02:08,220 --> 00:02:10,840
+and an uncommitted transfer
+in the same snapshot.
+
+53
+00:02:11,200 --> 00:02:13,750
+From that one point,
+we tested three policies.
+
+54
+00:02:13,840 --> 00:02:15,350
+Fifteen operation orders,
+
+55
+00:02:15,350 --> 00:02:17,340
+each with a commit or a rollback.
+
+56
+00:02:17,810 --> 00:02:19,060
+Watch wallet B.
+
+57
+00:02:19,060 --> 00:02:21,370
+We move its money to D, then close it.
+
+58
+00:02:21,700 --> 00:02:24,080
+The old copy brings it back with $20.
+
+59
+00:02:24,510 --> 00:02:25,920
+Both totals still match.
+
+60
+00:02:26,090 --> 00:02:27,640
+Every wallet is wrong.
+
+61
+00:02:28,010 --> 00:02:31,080
+Skip existing rows and remember
+which wallets closed.
+
+62
+00:02:31,300 --> 00:02:33,010
+Now all 30 cases pass.
+
+63
+00:02:33,410 --> 00:02:35,390
+We repeated the experiment twice.
+
+64
+00:02:35,460 --> 00:02:37,480
+Across 270 forks,
+
+65
+00:02:37,600 --> 00:02:39,870
+every step matched an independent model.
+
+66
+00:02:40,480 --> 00:02:41,730
+Try it yourself.
+
+67
+00:02:41,730 --> 00:02:44,974
 Pick an invoice, switch branches,
 and follow the money.
