@@ -1,0 +1,40 @@
+     0 ms RUN 0e863ca541c13e1f
+  7379 ms PENDING tcp-loopback 8f9b5eb128c692056bff9a961967c86e
+  7607 ms CAPTURE anchor pnt_712668792a2c58e082b7
+  8575 ms CAPTURE stop-request pnt_3662bf9a74ce6c2185b0
+  9600 ms RELEASE request deliver 1 postings mch_2104c88c325d5295c081
+ 10139 ms HOLD request abandon 0 postings mch_7844498c2db905404ece
+ 10868 ms RELEASE request renumber 1 postings mch_4d18bf1d8fc50566e312
+ 11508 ms RELEASE request repeat 1 postings mch_0e6481de89bd38197b79
+ 12295 ms HOLD request split 2 postings mch_68a1ae272a6a16b318fd
+ 13115 ms RELEASE request parallel 1 postings mch_8dd6a86e12967f783d81
+ 13977 ms CAPTURE stop-writing pnt_200dbc240ba20761c624
+ 14943 ms RELEASE writing deliver 1 postings mch_55a0354b34c7a184f149
+ 15404 ms HOLD writing abandon 0 postings mch_e6295744ecd8c2a16bb0
+ 15940 ms RELEASE writing renumber 1 postings mch_fb499518237223d0be19
+ 16596 ms RELEASE writing repeat 1 postings mch_804f5f14da60c9eb0f89
+ 17334 ms HOLD writing split 2 postings mch_812709a7ec494d17c16c
+ 18049 ms RELEASE writing parallel 1 postings mch_d65cff872ccc8b293374
+ 18704 ms CAPTURE stop-committed pnt_55af9bc76108ce8295d3
+ 19456 ms RELEASE committed deliver 1 postings mch_eced5b4c581e29287f1f
+ 19867 ms HOLD committed abandon 1 postings mch_203bb75da69b83c1b678
+ 20399 ms HOLD committed renumber 2 postings mch_6c66a48f19b2e3fa9fb2
+ 20929 ms RELEASE committed repeat 1 postings mch_647d413aa72f6721da7c
+ 21620 ms HOLD committed split 3 postings mch_a5f83a72f3131388462b
+ 22286 ms RELEASE committed parallel 1 postings mch_15051261a8ccac0b55cc
+ 22952 ms CAPTURE stop-reply pnt_ea6ee3b9e35b02f7572e
+ 23674 ms RELEASE reply deliver 1 postings mch_3a34b70c04867ddc3cb9
+ 24120 ms HOLD reply abandon 1 postings mch_48321144819b4876fb17
+ 24645 ms HOLD reply renumber 2 postings mch_bcef5e88f5a6930897d6
+ 25149 ms RELEASE reply repeat 1 postings mch_3d968ba78fcb2b45c898
+ 25904 ms HOLD reply split 3 postings mch_7e78ac5d3f1295e557d0
+ 26590 ms RELEASE reply parallel 1 postings mch_7d1ad7828faf09e5a652
+ 27303 ms CAPTURE stop-unread pnt_340c3474a2fd7e6861e8
+ 28028 ms RELEASE unread deliver 1 postings mch_97be3eca0c24c05a558b
+ 28423 ms HOLD unread abandon 1 postings mch_957071f91047bab7278f
+ 28946 ms HOLD unread renumber 2 postings mch_f6b903cd6324ce77fd21
+ 29701 ms RELEASE unread repeat 1 postings mch_47a7a16ecc8de4fa1da7
+ 30401 ms HOLD unread split 3 postings mch_ea440c53c09c640c1a3c
+ 31100 ms RELEASE unread parallel 1 postings mch_034ed74a6bd47633a0de
+ 31588 ms RETIRED {'machine': [], 'point': [], 'disk': []}
+{'request': {'deliver': True, 'abandon': False, 'renumber': True, 'repeat': True, 'split': False, 'parallel': True}, 'writing': {'deliver': True, 'abandon': False, 'renumber': True, 'repeat': True, 'split': False, 'parallel': True}, 'committed': {'deliver': True, 'abandon': False, 'renumber': False, 'repeat': True, 'split': False, 'parallel': True}, 'reply': {'deliver': True, 'abandon': False, 'renumber': False, 'repeat': True, 'split': False, 'parallel': True}, 'unread': {'deliver': True, 'abandon': False, 'renumber': False, 'repeat': True, 'split': False, 'parallel': True}}

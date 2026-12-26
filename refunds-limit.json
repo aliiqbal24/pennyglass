@@ -1,0 +1,2194 @@
+{
+  "cents": 99999999,
+  "format": "pennyglass-refunds-v1",
+  "guest": "0ae6f1910ac85d485882e99b98d17fa06a5bb57c8c700662abd4850553d3324e",
+  "image": "docker.io/library/python:3.13-alpine",
+  "initial": {
+    "clerk": {
+      "cents": 99999999,
+      "key": "8d1c2c8d0c21d842d02e3ace",
+      "phase": "pending",
+      "read": ""
+    },
+    "cut": "request",
+    "heap": "e0fd399686aaec0be8ab91fde3780f65",
+    "queued": "",
+    "rows": [],
+    "service": {
+      "pending": false,
+      "pid": 3,
+      "received": "8d1c2c8",
+      "staged": 0
+    },
+    "sqlite_backup": {
+      "open_transaction": false,
+      "rows": [],
+      "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+    },
+    "transport": "tcp-loopback"
+  },
+  "ms": 31819,
+  "remaining": {
+    "disk": [],
+    "machine": [],
+    "point": []
+  },
+  "run": "e4ca6a060f7f2ba8",
+  "tree": {
+    "after": {
+      "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+      "rows": [
+        [
+          "8d1c2c8d0c21d842d02e3ace",
+          99999999
+        ]
+      ]
+    },
+    "children": {
+      "committed": {
+        "after": {
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "children": {
+          "abandon": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_2016c658c77ba5e10cc4",
+            "fork_ms": 201,
+            "machine": "mch_4c51f49c36ff9535726e",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "abandon",
+              "overlap": null,
+              "receipt": "",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          },
+          "deliver": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_a6c1acb1737308f8203e",
+            "fork_ms": 59,
+            "machine": "mch_a054911b4943ff7b391c",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "deliver",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          },
+          "parallel": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_4ae1128550bc4ac5437e",
+            "fork_ms": 43,
+            "machine": "mch_4a4d8d4076def2c05bd9",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "parallel",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          },
+          "renumber": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_f9c5aad3b42b5e6a3e97",
+            "fork_ms": 55,
+            "machine": "mch_272805b393763da09cba",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "renumber",
+              "overlap": null,
+              "receipt": "RECEIPT:983860896daf60eb2c44e4a299999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ],
+                [
+                  "983860896daf60eb2c44e4a2",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          },
+          "repeat": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_f13103d3a88c060f2eda",
+            "fork_ms": 60,
+            "machine": "mch_ac44183965efbfd4074d",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "repeat",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          },
+          "split": {
+            "copy": "dsk_250924c57e47b9105634",
+            "disk": "dsk_c894c5cbfbb4baa3f782",
+            "fork_ms": 59,
+            "machine": "mch_f014e6e71160949b941c",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "committed",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "split",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:1c5c7583ecf492b1aa7e03f799999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:09bac721b0f0436c4ea3543899999999",
+              "rows": [
+                [
+                  "09bac721b0f0436c4ea35438",
+                  99999999
+                ],
+                [
+                  "1c5c7583ecf492b1aa7e03f7",
+                  99999999
+                ],
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_9e3858d3d9d5834ded10"
+          }
+        },
+        "control": {
+          "before": {
+            "clerk": {
+              "cents": 99999999,
+              "key": "8d1c2c8d0c21d842d02e3ace",
+              "phase": "pending",
+              "read": ""
+            },
+            "cut": "committed",
+            "heap": "e0fd399686aaec0be8ab91fde3780f65",
+            "queued": "",
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "service": {
+              "pending": false,
+              "pid": 3,
+              "received": "8d1c2c8",
+              "staged": 99999999
+            },
+            "sqlite_backup": {
+              "open_transaction": false,
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ],
+              "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+            },
+            "transport": "tcp-loopback"
+          },
+          "mode": "deliver",
+          "overlap": null,
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "copy": "dsk_ce8e3379667a5a91ff3b",
+        "disk": "dsk_611ea8c41ae0d1f1e45a",
+        "fork_ms": 56,
+        "image": "dsk_250924c57e47b9105634",
+        "machine": "mch_162c45c36723b1dd188c",
+        "origin": "pnt_69320d27206918ad00f9",
+        "point": "pnt_9e3858d3d9d5834ded10",
+        "resume": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        },
+        "snapshot_ms": 141,
+        "state": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "committed",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 99999999
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+          },
+          "transport": "tcp-loopback"
+        }
+      },
+      "reply": {
+        "after": {
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "children": {
+          "abandon": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_2a32ae7177d03040b5ca",
+            "fork_ms": 48,
+            "machine": "mch_19d0131b88f955989256",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "abandon",
+              "overlap": null,
+              "receipt": "",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          },
+          "deliver": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_66c5ad544c8b2232a835",
+            "fork_ms": 56,
+            "machine": "mch_b1e49cc802014e4428c1",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "deliver",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          },
+          "parallel": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_877302f52e95bfb34759",
+            "fork_ms": 45,
+            "machine": "mch_b7c9a1d81662a4dd7a0c",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "parallel",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          },
+          "renumber": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_3ae164a8107c1ff287e4",
+            "fork_ms": 51,
+            "machine": "mch_3da5279e265c65bc2425",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "renumber",
+              "overlap": null,
+              "receipt": "RECEIPT:55ba8439c8bb1bc8f66b3b4e99999999",
+              "rows": [
+                [
+                  "55ba8439c8bb1bc8f66b3b4e",
+                  99999999
+                ],
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          },
+          "repeat": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_d483f859e442aa4ab59d",
+            "fork_ms": 38,
+            "machine": "mch_c17267dbc4a731b0e0c9",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "repeat",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          },
+          "split": {
+            "copy": "dsk_b42bcb0c79f9ae6436bb",
+            "disk": "dsk_66b652aa85f334238821",
+            "fork_ms": 43,
+            "machine": "mch_342f64f5b4743f952374",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "reply",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "split",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:3669da5700bf74c568f47d8699999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:c88fee6857dd9a7fdf9961ac99999999",
+              "rows": [
+                [
+                  "3669da5700bf74c568f47d86",
+                  99999999
+                ],
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ],
+                [
+                  "c88fee6857dd9a7fdf9961ac",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_5a4ed44ae8027669e6e1"
+          }
+        },
+        "control": {
+          "before": {
+            "clerk": {
+              "cents": 99999999,
+              "key": "8d1c2c8d0c21d842d02e3ace",
+              "phase": "pending",
+              "read": "RECEIPT:8d1"
+            },
+            "cut": "reply",
+            "heap": "e0fd399686aaec0be8ab91fde3780f65",
+            "queued": "",
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "service": {
+              "pending": false,
+              "pid": 3,
+              "received": "8d1c2c8",
+              "staged": 99999999
+            },
+            "sqlite_backup": {
+              "open_transaction": false,
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ],
+              "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+            },
+            "transport": "tcp-loopback"
+          },
+          "mode": "deliver",
+          "overlap": null,
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "copy": "dsk_ce8e3379667a5a91ff3b",
+        "disk": "dsk_8757ab24c131873d36b2",
+        "fork_ms": 57,
+        "image": "dsk_b42bcb0c79f9ae6436bb",
+        "machine": "mch_ed220c92edca218b7dd5",
+        "origin": "pnt_69320d27206918ad00f9",
+        "point": "pnt_5a4ed44ae8027669e6e1",
+        "resume": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        },
+        "snapshot_ms": 288,
+        "state": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": "RECEIPT:8d1"
+          },
+          "cut": "reply",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 99999999
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+          },
+          "transport": "tcp-loopback"
+        }
+      },
+      "request": {
+        "after": {
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "children": {
+          "abandon": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_90e47824ea6a6dc60e00",
+            "fork_ms": 62,
+            "machine": "mch_8f269f30fe139576ee3b",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "abandon",
+              "overlap": null,
+              "receipt": "",
+              "rows": []
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          },
+          "deliver": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_e0bdbe2941b8b66d9192",
+            "fork_ms": 65,
+            "machine": "mch_b451bc309da216d57448",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "deliver",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          },
+          "parallel": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_ffb23ab3e722f6562c05",
+            "fork_ms": 50,
+            "machine": "mch_17aa9a48b114eadd10a0",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "parallel",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          },
+          "renumber": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_999b35fc8503c08d9dcd",
+            "fork_ms": 64,
+            "machine": "mch_925c1e5ca25cf43cebc0",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "renumber",
+              "overlap": null,
+              "receipt": "RECEIPT:57dddae4e6e4070b5c741f0299999999",
+              "rows": [
+                [
+                  "57dddae4e6e4070b5c741f02",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          },
+          "repeat": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_6911fbf96100b4ffdc8b",
+            "fork_ms": 57,
+            "machine": "mch_0d6083d55860e86e98c7",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "repeat",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          },
+          "split": {
+            "copy": "dsk_f87a581858082be1c8e8",
+            "disk": "dsk_354774e4e39de92db810",
+            "fork_ms": 63,
+            "machine": "mch_13be991b288194233840",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "request",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 0
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "split",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:d5f0937f92d7ccdb91d328cc99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:812c3122ba68e2480e5cc9e399999999",
+              "rows": [
+                [
+                  "812c3122ba68e2480e5cc9e3",
+                  99999999
+                ],
+                [
+                  "d5f0937f92d7ccdb91d328cc",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_1ee481de92dd0ddad27d"
+          }
+        },
+        "control": {
+          "before": {
+            "clerk": {
+              "cents": 99999999,
+              "key": "8d1c2c8d0c21d842d02e3ace",
+              "phase": "pending",
+              "read": ""
+            },
+            "cut": "request",
+            "heap": "e0fd399686aaec0be8ab91fde3780f65",
+            "queued": "",
+            "rows": [],
+            "service": {
+              "pending": false,
+              "pid": 3,
+              "received": "8d1c2c8",
+              "staged": 0
+            },
+            "sqlite_backup": {
+              "open_transaction": false,
+              "rows": [],
+              "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+            },
+            "transport": "tcp-loopback"
+          },
+          "mode": "deliver",
+          "overlap": null,
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "copy": "dsk_ce8e3379667a5a91ff3b",
+        "disk": "dsk_0aa713b7621d05df5612",
+        "fork_ms": 48,
+        "image": "dsk_f87a581858082be1c8e8",
+        "machine": "mch_33ece65e29134f3df23f",
+        "origin": "pnt_69320d27206918ad00f9",
+        "point": "pnt_1ee481de92dd0ddad27d",
+        "resume": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        },
+        "snapshot_ms": 215,
+        "state": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        }
+      },
+      "unread": {
+        "after": {
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "children": {
+          "abandon": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_4b903aaca18f8322b6f5",
+            "fork_ms": 51,
+            "machine": "mch_f6d5efd11dce38c9e308",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "abandon",
+              "overlap": null,
+              "receipt": "",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          },
+          "deliver": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_428665fb8ee5b962c987",
+            "fork_ms": 59,
+            "machine": "mch_6c5f182baad1a50d34c4",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "deliver",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          },
+          "parallel": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_1669d7cfd54675cdba64",
+            "fork_ms": 44,
+            "machine": "mch_5137152813db83c2b9b1",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "parallel",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          },
+          "renumber": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_3e44ef10a43f256f329e",
+            "fork_ms": 40,
+            "machine": "mch_386702874e6fe7f46811",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "renumber",
+              "overlap": null,
+              "receipt": "RECEIPT:e00d2814970965c92e8f148999999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ],
+                [
+                  "e00d2814970965c92e8f1489",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          },
+          "repeat": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_009f9b88a9030cd01cd3",
+            "fork_ms": 58,
+            "machine": "mch_d0360bbd4b816fd21062",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "repeat",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          },
+          "split": {
+            "copy": "dsk_e24f2326edfbda4146cf",
+            "disk": "dsk_73ff85a2d6d12afff08c",
+            "fork_ms": 57,
+            "machine": "mch_0d66da2245040a9cf93c",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": "RECEIPT:8d1"
+                },
+                "cut": "unread",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "c2c8d0c21d842d02e3ace99999999",
+                "rows": [
+                  [
+                    "8d1c2c8d0c21d842d02e3ace",
+                    99999999
+                  ]
+                ],
+                "service": {
+                  "pending": false,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [
+                    [
+                      "8d1c2c8d0c21d842d02e3ace",
+                      99999999
+                    ]
+                  ],
+                  "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "split",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:65f93a21cb8a479dd37d7fa899999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:620568938ea7a6f93cfd462999999999",
+              "rows": [
+                [
+                  "620568938ea7a6f93cfd4629",
+                  99999999
+                ],
+                [
+                  "65f93a21cb8a479dd37d7fa8",
+                  99999999
+                ],
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_bb8065a95501adb541c4"
+          }
+        },
+        "control": {
+          "before": {
+            "clerk": {
+              "cents": 99999999,
+              "key": "8d1c2c8d0c21d842d02e3ace",
+              "phase": "pending",
+              "read": "RECEIPT:8d1"
+            },
+            "cut": "unread",
+            "heap": "e0fd399686aaec0be8ab91fde3780f65",
+            "queued": "c2c8d0c21d842d02e3ace99999999",
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "service": {
+              "pending": false,
+              "pid": 3,
+              "received": "8d1c2c8",
+              "staged": 99999999
+            },
+            "sqlite_backup": {
+              "open_transaction": false,
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ],
+              "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+            },
+            "transport": "tcp-loopback"
+          },
+          "mode": "deliver",
+          "overlap": null,
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "copy": "dsk_ce8e3379667a5a91ff3b",
+        "disk": "dsk_c06c70e0b1796f915039",
+        "fork_ms": 52,
+        "image": "dsk_e24f2326edfbda4146cf",
+        "machine": "mch_a616ee2e02fa44a80fa1",
+        "origin": "pnt_69320d27206918ad00f9",
+        "point": "pnt_bb8065a95501adb541c4",
+        "resume": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        },
+        "snapshot_ms": 175,
+        "state": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": "RECEIPT:8d1"
+          },
+          "cut": "unread",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 99999999
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [
+              [
+                "8d1c2c8d0c21d842d02e3ace",
+                99999999
+              ]
+            ],
+            "sha256": "13bb328aa9b5e11f599199bdc0e1e79f58e3d20a4ef207d70e26d04ae44dd508"
+          },
+          "transport": "tcp-loopback"
+        }
+      },
+      "writing": {
+        "after": {
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "children": {
+          "abandon": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_079d713736ea7d41b15a",
+            "fork_ms": 59,
+            "machine": "mch_9bf38b6258ad3e1a9548",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "abandon",
+              "overlap": null,
+              "receipt": "",
+              "rows": []
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          },
+          "deliver": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_8b6d2b5408beca473678",
+            "fork_ms": 49,
+            "machine": "mch_612620aac582d03b9ce6",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "deliver",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          },
+          "parallel": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_c04d5cecd98013e0676c",
+            "fork_ms": 48,
+            "machine": "mch_e2dadc882d6cdc1cb2bc",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "parallel",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          },
+          "renumber": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_911b627a93c4f28398fc",
+            "fork_ms": 52,
+            "machine": "mch_3a7a24dff66d1b20bff6",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "renumber",
+              "overlap": null,
+              "receipt": "RECEIPT:533b4364708a41068575356d99999999",
+              "rows": [
+                [
+                  "533b4364708a41068575356d",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          },
+          "repeat": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_987265c4482419fb7dd3",
+            "fork_ms": 63,
+            "machine": "mch_fa78dc1afbd28371b1c0",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "repeat",
+              "overlap": null,
+              "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+              "rows": [
+                [
+                  "8d1c2c8d0c21d842d02e3ace",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          },
+          "split": {
+            "copy": "dsk_f0941ca648da2f10a925",
+            "disk": "dsk_74219b0ab3ba4fc4bbfa",
+            "fork_ms": 62,
+            "machine": "mch_7d59f68a2990373b47ec",
+            "observation": {
+              "before": {
+                "clerk": {
+                  "cents": 99999999,
+                  "key": "8d1c2c8d0c21d842d02e3ace",
+                  "phase": "pending",
+                  "read": ""
+                },
+                "cut": "writing",
+                "heap": "e0fd399686aaec0be8ab91fde3780f65",
+                "queued": "",
+                "rows": [],
+                "service": {
+                  "pending": true,
+                  "pid": 3,
+                  "received": "8d1c2c8",
+                  "staged": 99999999
+                },
+                "sqlite_backup": {
+                  "open_transaction": false,
+                  "rows": [],
+                  "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+                },
+                "transport": "tcp-loopback"
+              },
+              "mode": "split",
+              "overlap": {
+                "first": 7,
+                "lock": "SQLITE_BUSY",
+                "receipt": "RECEIPT:9e9ffeefafd20b7a77d04b3d99999999",
+                "second": 8
+              },
+              "receipt": "RECEIPT:9ed9c71715202fba46c4a6a399999999",
+              "rows": [
+                [
+                  "9e9ffeefafd20b7a77d04b3d",
+                  99999999
+                ],
+                [
+                  "9ed9c71715202fba46c4a6a3",
+                  99999999
+                ]
+              ]
+            },
+            "origin": "pnt_abaf9eef4f69ae2a3f03"
+          }
+        },
+        "control": {
+          "before": {
+            "clerk": {
+              "cents": 99999999,
+              "key": "8d1c2c8d0c21d842d02e3ace",
+              "phase": "pending",
+              "read": ""
+            },
+            "cut": "writing",
+            "heap": "e0fd399686aaec0be8ab91fde3780f65",
+            "queued": "",
+            "rows": [],
+            "service": {
+              "pending": true,
+              "pid": 3,
+              "received": "8d1c2c8",
+              "staged": 99999999
+            },
+            "sqlite_backup": {
+              "open_transaction": false,
+              "rows": [],
+              "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+            },
+            "transport": "tcp-loopback"
+          },
+          "mode": "deliver",
+          "overlap": null,
+          "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+          "rows": [
+            [
+              "8d1c2c8d0c21d842d02e3ace",
+              99999999
+            ]
+          ]
+        },
+        "copy": "dsk_ce8e3379667a5a91ff3b",
+        "disk": "dsk_f505b9b438083467eb54",
+        "fork_ms": 59,
+        "image": "dsk_f0941ca648da2f10a925",
+        "machine": "mch_a327cf43546f7bd270ec",
+        "origin": "pnt_69320d27206918ad00f9",
+        "point": "pnt_abaf9eef4f69ae2a3f03",
+        "resume": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "request",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": false,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 0
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        },
+        "snapshot_ms": 233,
+        "state": {
+          "clerk": {
+            "cents": 99999999,
+            "key": "8d1c2c8d0c21d842d02e3ace",
+            "phase": "pending",
+            "read": ""
+          },
+          "cut": "writing",
+          "heap": "e0fd399686aaec0be8ab91fde3780f65",
+          "queued": "",
+          "rows": [],
+          "service": {
+            "pending": true,
+            "pid": 3,
+            "received": "8d1c2c8",
+            "staged": 99999999
+          },
+          "sqlite_backup": {
+            "open_transaction": false,
+            "rows": [],
+            "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+          },
+          "transport": "tcp-loopback"
+        }
+      }
+    },
+    "control": {
+      "before": {
+        "clerk": {
+          "cents": 99999999,
+          "key": "8d1c2c8d0c21d842d02e3ace",
+          "phase": "pending",
+          "read": ""
+        },
+        "cut": "request",
+        "heap": "e0fd399686aaec0be8ab91fde3780f65",
+        "queued": "",
+        "rows": [],
+        "service": {
+          "pending": false,
+          "pid": 3,
+          "received": "8d1c2c8",
+          "staged": 0
+        },
+        "sqlite_backup": {
+          "open_transaction": false,
+          "rows": [],
+          "sha256": "ce186895ddf32ecaf19c63765d9f1927606991f1cf795290786353efaa3ecad2"
+        },
+        "transport": "tcp-loopback"
+      },
+      "mode": "deliver",
+      "overlap": null,
+      "receipt": "RECEIPT:8d1c2c8d0c21d842d02e3ace99999999",
+      "rows": [
+        [
+          "8d1c2c8d0c21d842d02e3ace",
+          99999999
+        ]
+      ]
+    },
+    "disk": "dsk_1e8ff830f7c9a867b4e3",
+    "image": "dsk_ce8e3379667a5a91ff3b",
+    "machine": "mch_1dd4e0fa1b6472b41053",
+    "point": "pnt_69320d27206918ad00f9",
+    "snapshot_ms": 557
+  }
+}
